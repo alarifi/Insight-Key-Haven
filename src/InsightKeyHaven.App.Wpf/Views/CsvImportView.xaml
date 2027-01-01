@@ -1,0 +1,151 @@
+<UserControl x:Class="InsightKeyHaven.App.Wpf.Views.CsvImportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:InsightKeyHaven.App.Wpf.Views"
+             FlowDirection="{DynamicResource Loc.FlowDirection}">
+    <Grid Background="{StaticResource Brush.AppBackground}" FlowDirection="{DynamicResource Loc.OuterFlowDirection}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="280" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="0" FlowDirection="{DynamicResource Loc.FlowDirection}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="74" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar -->
+            <Border Grid.Row="0" Background="{StaticResource Brush.TopBar}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="20,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="/Assets/Icons/import.png" Width="24" Height="24" Margin="0,0,12,0" />
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Loc.Csv.Title}" Style="{StaticResource Text.PageTitle}" />
+                            <TextBlock Text="{DynamicResource Loc.Csv.Subtitle}" Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="{DynamicResource Loc.Common.DownloadTemplate}" Style="{StaticResource Button.Secondary}" Command="{Binding DownloadTemplateCommand}" Margin="0,0,10,0" Height="36" />
+                        <Button Content="{DynamicResource Loc.Csv.SelectFile}" Style="{StaticResource Button.Primary}" Command="{Binding SelectFileCommand}" Height="36" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Content Area -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20,16">
+                <StackPanel>
+                    <!-- File Status Card -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Loc.Csv.VerifyTitle}" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,12" />
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox Grid.Column="0" Text="{Binding SelectedFilePath, Mode=OneWay}" IsReadOnly="True" Height="38" Padding="10,8" Margin="0,0,10,0" Foreground="{StaticResource Brush.TextSecondary}" />
+                                <Button Grid.Column="1" Content="{DynamicResource Loc.Csv.StartImport}" Style="{StaticResource Button.Primary}" Command="{Binding ImportCommand}" IsEnabled="{Binding HasLoadedFile}" Height="38" MinWidth="180" />
+                            </Grid>
+
+                            <!-- Status message -->
+                            <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource Brush.PrimaryLight}" FontSize="13" FontWeight="SemiBold" Margin="0,4,0,12" />
+
+                            <!-- Counters Grid -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Style="{StaticResource Card.Compact}" Margin="0,0,6,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Loc.Common.TotalRecords}" Style="{StaticResource Text.Caption}" />
+                                        <TextBlock Text="{Binding TotalRowsCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.PrimaryLight}" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="1" Style="{StaticResource Card.Compact}" Margin="3,0,3,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Loc.Csv.ValidRecords}" Style="{StaticResource Text.Caption}" />
+                                        <TextBlock Text="{Binding ValidRowsCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Success}" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Style="{StaticResource Card.Compact}" Margin="6,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Loc.Csv.ErrorRecords}" Style="{StaticResource Text.Caption}" />
+                                        <TextBlock Text="{Binding InvalidRowsCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Brush.Danger}" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Preview Table Section -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Loc.Csv.PreviewHeader}" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,12" />
+
+                            <ListView ItemsSource="{Binding ParsedRows}" MaxHeight="400" BorderThickness="0" Background="Transparent">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Card.Compact}" Margin="0,0,0,6" Background="{StaticResource Brush.Surface2}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="40" />
+                                                    <ColumnDefinition Width="130" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="100" />
+                                                    <ColumnDefinition Width="160" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Row # -->
+                                                <TextBlock Grid.Column="0" Text="{Binding RowIndex}" Foreground="{StaticResource Brush.TextSecondary}" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="SemiBold" />
+
+                                                <!-- Type -->
+                                                <Border Grid.Column="1" Background="{StaticResource Brush.Surface3}" CornerRadius="4" Padding="6,2" Margin="4,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                                    <TextBlock Text="{Binding RecordType}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Brush.PrimaryLight}" />
+                                                </Border>
+
+                                                <!-- Summary -->
+                                                <TextBlock Grid.Column="2" Text="{Binding PreviewSummary}" Style="{StaticResource Text.Body}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="8,0" />
+
+                                                <!-- Masked Secret -->
+                                                <TextBlock Grid.Column="3" Text="{Binding MaskedSecret}" Foreground="{StaticResource Brush.Warning}" VerticalAlignment="Center" HorizontalAlignment="Center" FontFamily="Consolas" />
+
+                                                <!-- Status / Validation -->
+                                                <StackPanel Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                    <Border Background="#1C2D1F" CornerRadius="4" Padding="8,2" Visibility="{Binding IsValid, Converter={StaticResource BoolToVis}}">
+                                                        <TextBlock Text="{DynamicResource Loc.Csv.ReadyStatus}" Foreground="{StaticResource Brush.Success}" FontSize="11" FontWeight="SemiBold" />
+                                                    </Border>
+                                                    <Border Background="#261A1D" CornerRadius="4" Padding="8,2" Visibility="{Binding IsValid, Converter={StaticResource BoolToInvVis}}">
+                                                        <TextBlock Text="{Binding ValidationError}" Foreground="{StaticResource Brush.Danger}" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                    </Border>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Right Navigation Sidebar -->
+        <views:NavigationSidebarView Grid.Column="1" Background="{StaticResource Brush.Sidebar}" />
+    </Grid>
+</UserControl>

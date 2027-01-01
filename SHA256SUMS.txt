@@ -1,0 +1,2 @@
+ca0198f0acf9e51147bcc526e4b98027bc94a5ff0eb4f77b240d46ad1274763e  InsightKeyHaven_Setup_v0.8.1.exe
+7e117e1d21b2acbf33a2f86690f4a5430e16b2560aa8168999b46ce19e9cdbf3  InsightKeyHaven.exe

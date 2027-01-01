@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insight KeyHaven</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header Bar -->
+  <header class="header">
+    <div class="brand">
+      <img src="../icons/icon32.png" alt="Logo" class="logo">
+      <div class="brand-text">
+        <span class="app-name">Insight KeyHaven</span>
+        <span class="app-edition">Private Offline Vault</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div id="vaultStatusPill" class="status-pill status-locked">
+        <span class="status-dot"></span>
+        <span id="vaultStatusText">Checking...</span>
+      </div>
+      <button id="btnLockVault" class="btn-icon" title="Lock Vault" style="display: none;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tabLogins">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 2l-2 2m-1-1l-3 3m5 5l-2 2-6-6 2-2 6 6zM3 14l3-3 6 6-3 3H3v-6z"></path>
+      </svg>
+      Logins
+    </button>
+    <button class="tab-btn" data-tab="tabGenerator">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+      Generator
+    </button>
+    <button class="tab-btn" data-tab="tabSettings">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      Settings
+    </button>
+  </nav>
+
+  <!-- Main Content Views -->
+  <main class="content">
+
+    <!-- View: Locked State -->
+    <div id="viewLocked" class="view-panel" style="display: none;">
+      <div class="locked-card">
+        <div class="locked-icon-wrapper">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h3 id="lockedTitle">Vault is Locked</h3>
+        <p id="lockedSubtitle">Unlock Insight KeyHaven on your PC to access your passwords and enable auto-fill.</p>
+        <button id="btnOpenDesktopApp" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          Open Insight KeyHaven
+        </button>
+        <button id="btnRetryConnection" class="btn btn-ghost">Check Connection</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: Logins -->
+    <div id="tabLogins" class="view-panel active">
+      <!-- Search input -->
+      <div class="search-bar">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search logins in vault..." autocomplete="off">
+        <button id="btnClearSearch" class="btn-clear" style="display: none;">&times;</button>
+      </div>
+
+      <!-- Current Site Section -->
+      <div id="currentSiteSection" class="section">
+        <div class="section-header">
+          <span class="section-title">Matching This Website</span>
+          <span id="currentDomainBadge" class="domain-badge">-</span>
+        </div>
+        <div id="currentSiteLogins" class="login-list">
+          <div class="empty-state">Looking for credentials...</div>
+        </div>
+      </div>
+
+      <!-- Other Vault Items Section -->
+      <div id="allVaultSection" class="section">
+        <div class="section-header">
+          <span class="section-title">All Vault Logins</span>
+          <span id="allLoginsCount" class="count-badge">0</span>
+        </div>
+        <div id="allVaultLogins" class="login-list">
+          <div class="empty-state">Loading credentials...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Generator -->
+    <div id="tabGenerator" class="view-panel">
+      <div class="generator-card">
+        <!-- Display Field -->
+        <div class="password-display-box">
+          <input type="text" id="generatedPassword" readonly value="Generating...">
+          <div class="display-actions">
+            <button id="btnRegenerate" class="btn-icon" title="Regenerate">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </button>
+            <button id="btnCopyGenerated" class="btn-icon btn-copy-primary" title="Copy Password">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="copyAlert" class="copy-alert" style="display: none;">✔ Copied to clipboard!</div>
+
+        <!-- Length Slider -->
+        <div class="control-row">
+          <div class="control-label">
+            <span>Password Length</span>
+            <span id="lengthValue" class="badge-value">20</span>
+          </div>
+          <input type="range" id="lengthSlider" min="8" max="64" value="20" class="slider">
+        </div>
+
+        <!-- Toggles -->
+        <div class="toggles-grid">
+          <label class="toggle-item">
+            <input type="checkbox" id="chkUppercase" checked>
+            <span class="toggle-custom"></span>
+            <span class="toggle-text">Uppercase (A-Z)</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="chkLowercase" checked>
+            <span class="toggle-custom"></span>
+            <span class="toggle-text">Lowercase (a-z)</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="chkNumbers" checked>
+            <span class="toggle-custom"></span>
+            <span class="toggle-text">Numbers (0-9)</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="chkSymbols" checked>
+            <span class="toggle-custom"></span>
+            <span class="toggle-text">Symbols (!@#$%^&*)</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="chkAvoidAmbiguous">
+            <span class="toggle-custom"></span>
+            <span class="toggle-text">Avoid Ambiguous (0, O, l, 1)</span>
+          </label>
+        </div>
+
+        <!-- Action to fill -->
+        <button id="btnFillGenerated" class="btn btn-secondary" style="margin-top: 14px; width: 100%;">
+          Auto-fill in Active Page
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 3: Settings -->
+    <div id="tabSettings" class="view-panel">
+      <div class="settings-list">
+        <!-- Connection Info Box -->
+        <div class="settings-card">
+          <div class="settings-card-title">Desktop Vault Connection</div>
+          <div class="connection-row">
+            <div class="connection-status">
+              <span id="nativeHostDot" class="status-dot"></span>
+              <span id="nativeHostText">Checking Native Host...</span>
+            </div>
+            <button id="btnTestNative" class="btn btn-sm btn-ghost">Test</button>
+          </div>
+          <p class="settings-desc">Communicates strictly locally with Insight KeyHaven on your PC via standard Windows Native Messaging.</p>
+        </div>
+
+        <!-- In-Page Auto-Fill Toggles -->
+        <div class="settings-card">
+          <div class="settings-card-title">Auto-Fill &amp; Behavior</div>
+          <label class="toggle-item" style="margin-bottom: 8px;">
+            <input type="checkbox" id="chkShowInFieldIcon" checked>
+            <span class="toggle-custom"></span>
+            <span class="toggle-text">Show KeyHaven icon inside login fields</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="chkPromptToSave" checked>
+            <span class="toggle-custom"></span>
+            <span class="toggle-text">Prompt to save new passwords on submit</span>
+          </label>
+        </div>
+
+        <!-- About Info -->
+        <div class="about-footer">
+          <strong>Insight KeyHaven</strong> — v1.0.0<br>
+          <span style="color: #64748B;">Commercial Ready • 100% Offline • Zero-Cloud</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

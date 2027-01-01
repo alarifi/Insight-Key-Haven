@@ -1,0 +1,41 @@
+<Window x:Class="InsightKeyHaven.App.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Insight KeyHaven"
+        Width="1280" Height="720"
+        MinWidth="1024" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Brush.AppBackground}"
+        Foreground="{StaticResource Brush.TextPrimary}"
+        FontFamily="Segoe UI"
+        FlowDirection="LeftToRight"
+        xml:lang="ar-YE">
+    <Window.InputBindings>
+        <KeyBinding Modifiers="Control" Key="K" Command="{Binding NavigateToSearchCommand}" />
+    </Window.InputBindings>
+    <Grid>
+        <ContentControl Content="{Binding CurrentViewModel}" />
+
+        <!-- In-App Floating Toast Notification for Clipboard Auto-Clear -->
+        <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,24"
+                Background="#0F172A" BorderBrush="{StaticResource Brush.Primary}" BorderThickness="1.5"
+                CornerRadius="8" Padding="16,10"
+                Visibility="{Binding IsToastVisible, Converter={StaticResource BoolToVis}}"
+                FlowDirection="RightToLeft">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" BlurRadius="16" ShadowDepth="4" Opacity="0.55" />
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Background="{StaticResource Brush.PrimarySoft}" CornerRadius="20" Width="28" Height="28" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ToastCountdown}" Foreground="{StaticResource Brush.Primary}" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="{Binding ToastMessage}" Style="{StaticResource Text.Body}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBlock Text="— مسح تلقائي خلال " Style="{StaticResource Text.Caption}" Foreground="{StaticResource Brush.TextSecondary}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ToastCountdown}" Style="{StaticResource Text.Caption}" FontWeight="Bold" Foreground="{StaticResource Brush.Warning}" VerticalAlignment="Center" Margin="4,0" />
+                <TextBlock Text="ثانية" Style="{StaticResource Text.Caption}" Foreground="{StaticResource Brush.TextSecondary}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                <Button Content="مسح الآن" Style="{StaticResource Button.Secondary}" Height="28" Padding="12,0" Command="{Binding ClearClipboardNowCommand}" Margin="0,0,6,0" />
+                <Button Content="✕" Style="{StaticResource Button.Compact}" Width="28" Height="28" Command="{Binding DismissToastCommand}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

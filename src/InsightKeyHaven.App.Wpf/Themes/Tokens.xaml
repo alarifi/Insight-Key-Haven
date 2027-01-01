@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Shell & Layout Sizes -->
+    <sys:Double x:Key="Size.SidebarWidth">280</sys:Double>
+    <sys:Double x:Key="Size.TopBarHeight">74</sys:Double>
+    <sys:Double x:Key="Size.ControlHeight">38</sys:Double>
+    <sys:Double x:Key="Size.CompactControlHeight">34</sys:Double>
+    <sys:Double x:Key="Size.SidebarRowHeight">34</sys:Double>
+
+    <!-- Spacing & Radii -->
+    <Thickness x:Key="Space.PagePadding">20,16</Thickness>
+    <Thickness x:Key="Space.CardPadding">16,14</Thickness>
+    <Thickness x:Key="Space.CompactCardPadding">12,10</Thickness>
+    <CornerRadius x:Key="Radius.Card">12</CornerRadius>
+    <CornerRadius x:Key="Radius.Control">8</CornerRadius>
+    <CornerRadius x:Key="Radius.Badge">5</CornerRadius>
+
+    <!-- Typography Token Sizes -->
+    <sys:Double x:Key="Font.PageTitle">24</sys:Double>
+    <sys:Double x:Key="Font.SectionTitle">18</sys:Double>
+    <sys:Double x:Key="Font.CardMetric">28</sys:Double>
+    <sys:Double x:Key="Font.Body">14</sys:Double>
+    <sys:Double x:Key="Font.Meta">12.5</sys:Double>
+    <sys:Double x:Key="Font.Caption">11.5</sys:Double>
+</ResourceDictionary>
+

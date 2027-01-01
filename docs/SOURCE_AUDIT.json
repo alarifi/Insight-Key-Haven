@@ -1,0 +1,621 @@
+{
+  "file_count": 77,
+  "files": [
+    {
+      "file": "DESIGN_SYSTEM_SPEC_AR.md",
+      "lines": 59,
+      "bytes": 3461,
+      "sha256": "cae0acdb52b37a6c37fae9764e31349d53d2e90aec786573642576c01ce72beb",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "Directory.Build.props",
+      "lines": 12,
+      "bytes": 476,
+      "sha256": "5b944932e33def21fd265ba12eec125f66fc19a799e105ea66769a87e79c3b47",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "Directory.Packages.props",
+      "lines": 13,
+      "bytes": 626,
+      "sha256": "2281469d9d7c6b60e4e33549d3fba9c3a373b9d20adec58c2b5f03a46a8fc969",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "IMPORT_EXPORT_ARCHITECTURE_AR.md",
+      "lines": 25,
+      "bytes": 1761,
+      "sha256": "167cc4b0b19e2c9dc08b036276734280a172f931f3c435e147ace225f0e4506e",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "InsightKeyHaven.sln",
+      "lines": 60,
+      "bytes": 4661,
+      "sha256": "65ca1c1402af4edab6b9e0582dec4fe4c00debea511bffc6cd3f99da285d21c6",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "README_AR.md",
+      "lines": 119,
+      "bytes": 6288,
+      "sha256": "3e35a9d2d7e48d5cce84feaa0c2b59f346359f0d5be1d414b01d5448cad93f66",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "WPF_DESIGN_HANDOFF_AR.md",
+      "lines": 21,
+      "bytes": 946,
+      "sha256": "726cda874c0d8c6b2cf10133f2bf90660332f335084adbd57f8bf69ce6d0ae77",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "docs/BUILD_FIX_0.1.2_AR.md",
+      "lines": 21,
+      "bytes": 1734,
+      "sha256": "ae90567ba7ef0feafc5883b945758dcf6d6c3c584ba6dc628a963bd0d4d26b84",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "docs/BUILD_FIX_0.1.3_AR.md",
+      "lines": 23,
+      "bytes": 1514,
+      "sha256": "c0e45ce90124b16fffca4fc6fdbcc9072afc9e43a3eecd672ac750d42f58c2f3",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "docs/CLEANUP_REVIEW_AR.md",
+      "lines": 21,
+      "bytes": 1476,
+      "sha256": "aad5e2b9cf6bab47930398a8926e537ee09628f76ec8630674baa6f96f6251ff",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "docs/PROJECT_STATUS_AR.md",
+      "lines": 44,
+      "bytes": 1959,
+      "sha256": "a554363b52b067a1375e31abfe54f7f49e3a6da50af25cffd000cc476b972719",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "docs/THREAT_MODEL_AR.md",
+      "lines": 31,
+      "bytes": 1536,
+      "sha256": "e203c13238ab7921bd685566cfee77374bd2baa1d050b1abbb4653e7a3ce0a68",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "docs/VERIFICATION_REPORT_AR.md",
+      "lines": 45,
+      "bytes": 2540,
+      "sha256": "8d7061e1d1074f88dd185c04f6f01cb373342a14736c2294a1aa5e6c84618f99",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "docs/VISUAL_REVIEW_AR.md",
+      "lines": 26,
+      "bytes": 1558,
+      "sha256": "5322d9005ac40813a27e77413a1973805167261bd383eb7712f6d62dcb908661",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "docs/specs/PHASE1_FOUNDATION_SPEC_AR.md",
+      "lines": 45,
+      "bytes": 3072,
+      "sha256": "33e0ba11ea55c02258978026004ffd01784672cab125c46c2a4b01fa86aabe43",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "docs/superpowers/plans/2026-09-17-windows-mvp-foundation.md",
+      "lines": 73,
+      "bytes": 3967,
+      "sha256": "da1680a1ca431e4c5949dedffdcd744c95415a42edaf3c536e54821b4971f2bf",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "global.json",
+      "lines": 7,
+      "bytes": 111,
+      "sha256": "20c93ca7812d0a9825eef71217156f95ab2f4fe5aadfeb22ebc1c24b630018d3",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "scripts/Build-And-Test.ps1",
+      "lines": 59,
+      "bytes": 1916,
+      "sha256": "b4fa18ac47656ad7fd4cad55d1808f76764e38892b4b3bc6df78971cf64b6b54",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "scripts/Clean.ps1",
+      "lines": 23,
+      "bytes": 809,
+      "sha256": "06c104681ddcdbeb57fdf3fe8065ea2335c22d45722d0d89710c00f2e6a43e3c",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/App.xaml",
+      "lines": 26,
+      "bytes": 1242,
+      "sha256": "100e1f02d374893fcd36a81295145453e7ea2ba0e1959f3872b830237ec76c4a",
+      "todo_fixme": false,
+      "http_ref": true
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/App.xaml.cs",
+      "lines": 47,
+      "bytes": 1615,
+      "sha256": "3d9a05cb1622c9e9f3eb12b979307748b893e2b9fd3ccc7749adb21de3f14ea7",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Commands/RelayCommand.cs",
+      "lines": 12,
+      "bytes": 451,
+      "sha256": "406522e803f161f96b75e79ec70d89ebc769e220494b7234e110c2363eadce63",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/InsightKeyHaven.App.Wpf.csproj",
+      "lines": 22,
+      "bytes": 1040,
+      "sha256": "0b62fd3f8003d4ba5ff3eacf17aa63515a522e1a380e6497f1845cb9edcbef52",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/MainWindow.xaml",
+      "lines": 16,
+      "bytes": 645,
+      "sha256": "e592ba2b1ab22f613b54f24392f2014a571af19c01cc334c32a1bcd472ec2a0e",
+      "todo_fixme": false,
+      "http_ref": true
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/MainWindow.xaml.cs",
+      "lines": 54,
+      "bytes": 1554,
+      "sha256": "b4ed55edb61b8c56f51c54db5315af900f3982a0fbc586b7b6a4bb34309b047a",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Services/AppPaths.cs",
+      "lines": 34,
+      "bytes": 1276,
+      "sha256": "2a701a75d611210062af783e086ed7e5cb409cdc7452ba36e041718a6b5ecdf0",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Services/InactivityMonitor.cs",
+      "lines": 60,
+      "bytes": 1729,
+      "sha256": "9cd441b530146f720231df5d5a11621fd4b075dfb7ed5e0ffdbf4d3fe5a0b1b5",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Services/SecurePasswordMarshaller.cs",
+      "lines": 34,
+      "bytes": 1197,
+      "sha256": "e617c53bd19549ef562608cb79e853bc0d520417dbd7e9b6d2c0fd62c37d99a3",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Services/VaultCoordinator.cs",
+      "lines": 49,
+      "bytes": 1698,
+      "sha256": "060a1c6ec551a72318d9394562f33eead48b5cc70d0edc6f38ebb72653c52856",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Themes/Colors.xaml",
+      "lines": 34,
+      "bytes": 2240,
+      "sha256": "9d530296976c0b23bf69cc54f4068516dcbdc71e06f1fcee83c0cc2ba0b5a386",
+      "todo_fixme": false,
+      "http_ref": true
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Themes/Controls.xaml",
+      "lines": 69,
+      "bytes": 3919,
+      "sha256": "fd741675d0856098376fa9f7e1faf48653de990879f25e32ff71b714d98a15b7",
+      "todo_fixme": false,
+      "http_ref": true
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Themes/Typography.xaml",
+      "lines": 21,
+      "bytes": 1112,
+      "sha256": "559e16419e10a43d0ea62468cf27f371952373ceefbec39baea8c67eb1cc89e7",
+      "todo_fixme": false,
+      "http_ref": true
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/ViewModels/CreateVaultViewModel.cs",
+      "lines": 65,
+      "bytes": 2129,
+      "sha256": "4d3d48427c9e5d1953875b7a2f0bcd166b213b39d0390ff34ca2db37b2144cf4",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/ViewModels/DashboardViewModel.cs",
+      "lines": 18,
+      "bytes": 542,
+      "sha256": "4305ff3baac43aab45b7f8f50a85c501027bbef1906024febd6ea90f18c9a834",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/ViewModels/MainWindowViewModel.cs",
+      "lines": 64,
+      "bytes": 1907,
+      "sha256": "aea15e4c931163dbb3de9bd21ba7b2e07de681b0e6400d6bdebd7152d8f8425b",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/ViewModels/UnlockViewModel.cs",
+      "lines": 59,
+      "bytes": 1731,
+      "sha256": "58205791e4e4c2890bcb016d5e0dc159d1664310f10feaf9d9c6228c36a87f24",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/ViewModels/ViewModelBase.cs",
+      "lines": 20,
+      "bytes": 736,
+      "sha256": "f306f23a4d0d71cd0463f232fe7b63bc12c229e66acb35bf31c5fb0c39901047",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Views/CreateVaultView.xaml",
+      "lines": 27,
+      "bytes": 2412,
+      "sha256": "b63a4b91bb2e81f31c63fc97a71ccb61df27ea9796d67f031f036eeccfd57dcd",
+      "todo_fixme": false,
+      "http_ref": true
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Views/CreateVaultView.xaml.cs",
+      "lines": 36,
+      "bytes": 1208,
+      "sha256": "374d36a478780ce73f356de2d21ca5eb5b52f807bdf07284d3d6baebca6d0309",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Views/DashboardView.xaml",
+      "lines": 149,
+      "bytes": 12980,
+      "sha256": "e284a920dc4452d1b8ff68d08282fe1f1017601070dc4ba8d99d9b622d0c1d13",
+      "todo_fixme": false,
+      "http_ref": true
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Views/DashboardView.xaml.cs",
+      "lines": 11,
+      "bytes": 197,
+      "sha256": "9c01c543ed3fd8ef0aa4ebdc6dcd6ec92b20a95bb92aad36daed8fe2b7900187",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Views/UnlockView.xaml",
+      "lines": 24,
+      "bytes": 2112,
+      "sha256": "c261a5fe9040704d7f0298f781ebdea654522d0f1777e5b1b434b6e83b58f1e9",
+      "todo_fixme": false,
+      "http_ref": true
+    },
+    {
+      "file": "src/InsightKeyHaven.App.Wpf/Views/UnlockView.xaml.cs",
+      "lines": 41,
+      "bytes": 1237,
+      "sha256": "b586f938838c932718d652510d97306317b308771e6b65e7dfcf58248e0a1099",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Core/DashboardSummary.cs",
+      "lines": 10,
+      "bytes": 240,
+      "sha256": "7334c3057137697bf883c5009c49ebf5ea879d15a0edf2525be73e0d7b20915d",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Core/InsightKeyHaven.Core.csproj",
+      "lines": 5,
+      "bytes": 129,
+      "sha256": "e2c08643e21eba9123e4b319840fec508efc44b473a7cab491d6188e5f6905ca",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Core/VaultItemType.cs",
+      "lines": 13,
+      "bytes": 183,
+      "sha256": "748296db68c9a5dde1cdf145326149314d3f60a921dd3b5ea9a2185b13902263",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.ImportExport/CanonicalCsvSchema.cs",
+      "lines": 17,
+      "bytes": 1008,
+      "sha256": "47dd8c8e1ec56d14b51a102c636f0ecd394057155fd938e00ebca9b4785a4a80",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.ImportExport/CanonicalImportRecord.cs",
+      "lines": 57,
+      "bytes": 3192,
+      "sha256": "45bd0c107fb20f40a7ba9282d4459aaef7363b10a64b50b0e34ec40c33a86209",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.ImportExport/CanonicalRecordType.cs",
+      "lines": 13,
+      "bytes": 197,
+      "sha256": "28fa0acde2494b49cb0f3fb44a33f2f62d6dda8caaffda183d0585d84675f9f4",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.ImportExport/InsightKeyHaven.ImportExport.csproj",
+      "lines": 8,
+      "bytes": 245,
+      "sha256": "5f570a7819fa5624d42f5e09290b6c216dae9b08f02113889403ecb2931afbe0",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Security/Cryptography/AesGcmCipher.cs",
+      "lines": 60,
+      "bytes": 2345,
+      "sha256": "ba3f20714eb47d0fa391f90722d3c50c09a2b6461fd00ba60094d20339b26217",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Security/Cryptography/AesGcmEnvelope.cs",
+      "lines": 8,
+      "bytes": 236,
+      "sha256": "ed20baec0b64a32b3b2ef8ad662887354941989ac3b4e6f14ae6b9d2daa5f06f",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Security/Cryptography/Argon2Parameters.cs",
+      "lines": 17,
+      "bytes": 680,
+      "sha256": "29d1d7f535235bbd413fd46aeadfa91deab92cb2e85dc3082f3a56f118129ec2",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Security/Cryptography/Argon2idKeyDeriver.cs",
+      "lines": 40,
+      "bytes": 1842,
+      "sha256": "30482598031478e4f21533969dd4938044072bb299c7baed50f816af401f3882",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Security/InsightKeyHaven.Security.csproj",
+      "lines": 8,
+      "bytes": 232,
+      "sha256": "592dce416888dde526db0711c62dcf2e92f1e2a900bb78a65e868feec1e3ff61",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Security/Vault/JsonVaultMetadataStore.cs",
+      "lines": 51,
+      "bytes": 1935,
+      "sha256": "3986757c0e001a2cfdb481e0f54b43b9bb54999a87d5c0a094ce1b39c215681d",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Security/Vault/VaultBootstrapService.cs",
+      "lines": 101,
+      "bytes": 3889,
+      "sha256": "1117ce8304368e9cc28d02880c83a5ddf81b12d360691315736be00ddcaaf5fc",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Security/Vault/VaultMetadata.cs",
+      "lines": 39,
+      "bytes": 1212,
+      "sha256": "b5a4f215873606bd801c9ff1869d747ccf8caf35cabc251c72381a32367addf8",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Security/Vault/VaultMetadataValidator.cs",
+      "lines": 42,
+      "bytes": 2497,
+      "sha256": "9a7b65e34d0765a1de8f16c07e993f6e7fd5baf8735e2c1a3364a15ba33e4e9a",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Security/Vault/VaultSession.cs",
+      "lines": 50,
+      "bytes": 1141,
+      "sha256": "3b1acb5f63af9931fc74ae903fad295bb1ae1265580f4dba38512b5469d56a22",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Storage/EncryptedItemRepository.cs",
+      "lines": 96,
+      "bytes": 3995,
+      "sha256": "f79e028c3ee1f12cace55389c2f17ad459ff6c0629da13a4d75756b552e10e26",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Storage/InsightKeyHaven.Storage.csproj",
+      "lines": 10,
+      "bytes": 397,
+      "sha256": "691ac2651d2e0b9bd197bb98b6294ccbadc7ce93cc7e4a217b97d690e44afdc4",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "src/InsightKeyHaven.Storage/VaultDatabaseInitializer.cs",
+      "lines": 63,
+      "bytes": 2517,
+      "sha256": "2313b9e3f5be993d1d8dee80a344a0ce9e1e0ca2fe010ffaf56552f84b71f7f8",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.ImportExport.Tests/CanonicalCsvSchemaTests.cs",
+      "lines": 28,
+      "bytes": 1117,
+      "sha256": "0e28d9a7543be7df6e91a12b0048667fbac6e358518b57b72b8036b093243ed5",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.ImportExport.Tests/InsightKeyHaven.ImportExport.Tests.csproj",
+      "lines": 13,
+      "bytes": 511,
+      "sha256": "260f71643a2f192f5ef784d7cb1f11ab6187718026a1695006c21795ff308b52",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.ImportExport.Tests/Usings.cs",
+      "lines": 1,
+      "bytes": 59,
+      "sha256": "f3c0f716d7f1ed1aa74805acb144d1885292862be8a6432a9c2f4b70f0b3613b",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.Security.Tests/AesGcmCipherTests.cs",
+      "lines": 71,
+      "bytes": 2586,
+      "sha256": "3bee9ba98ffd87d008e2db11be19be97da030787cb162daa18da2a9b574669a4",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.Security.Tests/Argon2idKeyDeriverTests.cs",
+      "lines": 36,
+      "bytes": 1200,
+      "sha256": "140e1de8f942c6b99e34d48cf247a1ec4284fc4c82075cb63970713a526e43fa",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.Security.Tests/InsightKeyHaven.Security.Tests.csproj",
+      "lines": 13,
+      "bytes": 503,
+      "sha256": "2cc33061fd81a45925fa6561d872516a3f14e1613717cd0d12c9d642672d0a0a",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.Security.Tests/Usings.cs",
+      "lines": 1,
+      "bytes": 59,
+      "sha256": "f3c0f716d7f1ed1aa74805acb144d1885292862be8a6432a9c2f4b70f0b3613b",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.Security.Tests/VaultBootstrapServiceTests.cs",
+      "lines": 94,
+      "bytes": 3451,
+      "sha256": "c5a6466dd8f2fb1104870a34beaa254315e2c4df84dfc0f77ba0baa983eef66c",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.Security.Tests/VaultMetadataValidatorTests.cs",
+      "lines": 61,
+      "bytes": 2037,
+      "sha256": "f30abf82ef55e8439b31f29112c4f4d70ac4d7a2c6d31698fe704226a0d519f5",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.Security.Tests/VaultSessionTests.cs",
+      "lines": 22,
+      "bytes": 575,
+      "sha256": "56b10b7e708d7cbc7e758bdc733e1183154235f7e7bdd777b7f4a1b80ed5852d",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.Storage.Tests/InsightKeyHaven.Storage.Tests.csproj",
+      "lines": 14,
+      "bytes": 603,
+      "sha256": "5adab71595f5abbe4069fae8364aaa1f09426fbe1a83b86e843bde0b4680480d",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.Storage.Tests/Usings.cs",
+      "lines": 1,
+      "bytes": 59,
+      "sha256": "f3c0f716d7f1ed1aa74805acb144d1885292862be8a6432a9c2f4b70f0b3613b",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tests/InsightKeyHaven.Storage.Tests/VaultDatabaseTests.cs",
+      "lines": 56,
+      "bytes": 2037,
+      "sha256": "dd575303805e4a6020b481fb5c8f516d2b728d7999f370fa94d6e644d686898a",
+      "todo_fixme": false,
+      "http_ref": false
+    },
+    {
+      "file": "tokens.json",
+      "lines": 109,
+      "bytes": 2140,
+      "sha256": "4abf95b391172df71f17bcf59e83e4a8c610c0f29cad40baad78680711cd4fbe",
+      "todo_fixme": false,
+      "http_ref": false
+    }
+  ]
+}

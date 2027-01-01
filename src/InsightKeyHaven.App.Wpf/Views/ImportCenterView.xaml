@@ -1,0 +1,821 @@
+<UserControl x:Class="InsightKeyHaven.App.Wpf.Views.ImportCenterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:InsightKeyHaven.App.Wpf.Views"
+             AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop" Loaded="OnLoaded"
+             FlowDirection="{DynamicResource Loc.FlowDirection}">
+    <Grid Background="{StaticResource Brush.AppBackground}" FlowDirection="{DynamicResource Loc.OuterFlowDirection}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="280" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="0" FlowDirection="{DynamicResource Loc.FlowDirection}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="74" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar Matching Reference Mockup -->
+            <Border Grid.Row="0" Background="{StaticResource Brush.TopBar}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="24,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Title & Header Icon -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#12254B" BorderBrush="#254680" BorderThickness="1" CornerRadius="10" Width="38" Height="38" Margin="0,0,12,0" VerticalAlignment="Center">
+                            <Image Source="/Assets/Icons/13_import_inbox.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Loc.Imp.Title}" FontSize="19" FontWeight="Bold" Foreground="White" />
+                            <TextBlock Text="{DynamicResource Loc.Imp.Subtitle}" FontSize="11" Foreground="{StaticResource Brush.TextMuted}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Top Action Buttons Matching Mockup -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Download Template -->
+                        <Button Command="{Binding DownloadTemplateCommand}" Height="36" Padding="14,0" Margin="0,0,8,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="#102040" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Image Source="/Assets/Icons/05_document_blue.png" Width="13" Height="13" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc.Common.DownloadTemplate}" FontSize="12" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- Import Folder -->
+                        <Button Command="{Binding SelectFolderCommand}" Height="36" Padding="14,0" Margin="0,0,8,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="#102040" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Image Source="/Assets/Icons/11_folders.png" Width="13" Height="13" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc.Imp.ImportFolder}" FontSize="12" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- Select File -->
+                        <Button Command="{Binding SelectFileCommand}" Height="36" Padding="16,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#1E72FE" Offset="0" />
+                                                <GradientStop Color="#0B56DC" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Image Source="/Assets/Icons/20_add.png" Width="13" Height="13" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc.Imp.SelectFile}" FontSize="12.5" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Tabbed Import & Export Area -->
+            <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0" Margin="0,4,0,0">
+                <TabControl.ItemContainerStyle>
+                    <Style TargetType="TabItem" BasedOn="{StaticResource SettingsTabItem}" />
+                </TabControl.ItemContainerStyle>
+
+                <!-- TAB 1: Smart Import -->
+                <TabItem>
+                    <TabItem.Header>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="/Assets/Icons/13_import_inbox.png" Width="16" Height="16" Margin="0,0,7,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                            <TextBlock Text="{DynamicResource Loc.Imp.TabImport}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </TabItem.Header>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="20,10">
+                            <StackPanel>
+                        <!-- Post-Import Security Cleanup Banner -->
+                        <Border Background="#0C261B" BorderBrush="#10B981" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,16" Visibility="{Binding SourceCleanupRecommended, Converter={StaticResource BoolToVis}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Loc.Imp.PrivacyBannerTitle}" FontWeight="Bold" Foreground="#34D399" FontSize="13" />
+                                    <TextBlock Text="{DynamicResource Loc.Imp.PrivacyBannerBody}" Foreground="White" FontSize="12" Margin="0,3,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="{DynamicResource Loc.Imp.GotIt}" Command="{Binding DismissCleanupCommand}" Height="30" Margin="12,0,0,0" Padding="12,0" VerticalAlignment="Center" Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="#102040" BorderBrush="#254A88" BorderThickness="1" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!-- Detection & File Status Card -->
+                        <Border CornerRadius="14" Background="#0C1832" BorderBrush="#1E3156" BorderThickness="1.2" Padding="18,12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,14" VerticalAlignment="Center">
+                                    <Image Source="/Assets/Icons/10_database.png" Width="18" Height="18" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
+                                    <TextBlock Text="{DynamicResource Loc.Imp.SourceHeader}" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                </StackPanel>
+
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBox Grid.Column="0" Text="{Binding SelectedPath, Mode=OneWay}" IsReadOnly="True" Height="40" Padding="12,8" Margin="0,0,12,0" Foreground="{StaticResource Brush.TextSecondary}" FlowDirection="LeftToRight" />
+                                    <!-- Save & Import Button -->
+                                    <Button Grid.Column="1" Command="{Binding ExecuteImportCommand}" IsEnabled="{Binding HasLoadedItems}" Height="40" Padding="20,0" Cursor="Hand">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border CornerRadius="20" Padding="{TemplateBinding Padding}">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                            <GradientStop Color="#1E72FE" Offset="0" />
+                                                            <GradientStop Color="#0B56DC" Offset="1" />
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Image Source="/Assets/Icons/10_database.png" Width="14" Height="14" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                                        <TextBlock Text="{DynamicResource Loc.Imp.SaveSelected}" FontSize="13" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </Grid>
+
+                                <!-- Detection Info Badges -->
+                                <Border Background="#091326" BorderBrush="#1C2E52" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,14" Visibility="{Binding HasLoadedItems, Converter={StaticResource BoolToVis}}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Border Background="#1D4ED8" CornerRadius="6" Padding="10,3" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding DetectedFormatName}" Foreground="White" FontSize="11" FontWeight="Bold" />
+                                            </Border>
+                                            <Border Background="#12254B" BorderBrush="#254680" BorderThickness="1" CornerRadius="6" Padding="10,3">
+                                                <TextBlock Text="{Binding ConfidenceBadge}" Foreground="#38BDF8" FontSize="11" FontWeight="SemiBold" />
+                                            </Border>
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Column="1" Text="{Binding DetectionSummary}" Foreground="#94A3B8" FontSize="12" VerticalAlignment="Center" Margin="14,0" TextTrimming="CharacterEllipsis" />
+
+                                        <Button Grid.Column="2" Content="{Binding SecretsButtonText}" Command="{Binding ToggleSecretsCommand}" Height="28" Padding="12,2" FontSize="11" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#102040" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Status message -->
+                                <TextBlock TextWrapping="Wrap" Text="{Binding StatusMessage}" Foreground="#38BDF8" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,14" />
+                                <TextBlock Text="{DynamicResource Loc.Imp.DropHint}" Foreground="#94A3B8" Margin="0,0,0,10" TextWrapping="Wrap" />
+                                <ItemsControl ItemsSource="{Binding ImportWarnings}" Margin="0,0,0,12">
+                                    <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Foreground="#FBBF24" Margin="0,2" /></DataTemplate></ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+
+                                <!-- 5 Counters Grid Matching Spec & Mockup -->
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Total Records -->
+                                    <Border Grid.Column="0" Margin="0,0,4,0" CornerRadius="12" BorderBrush="#1E40AF" BorderThickness="1.2" Padding="12,10">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#0E1D3D" Offset="0" />
+                                                <GradientStop Color="#060E1E" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{DynamicResource Loc.Common.TotalRecords}" FontSize="11" Foreground="#93C5FD" />
+                                                <TextBlock Text="{Binding TotalItemsCount}" FontSize="20" FontWeight="Bold" Foreground="#60A5FA" Margin="0,4,0,0" />
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="8" Background="#14264E" BorderBrush="#1D4ED8" BorderThickness="1" VerticalAlignment="Center">
+                                                <Image Source="/Assets/Icons/10_database.png" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Ready to Import -->
+                                    <Border Grid.Column="1" Margin="3,0" CornerRadius="12" BorderBrush="#047857" BorderThickness="1.2" Padding="12,10">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#0A221C" Offset="0" />
+                                                <GradientStop Color="#061612" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{DynamicResource Loc.Imp.ReadyCount}" FontSize="11" Foreground="#6EE7B7" />
+                                                <TextBlock Text="{Binding ValidItemsCount}" FontSize="20" FontWeight="Bold" Foreground="#10B981" Margin="0,4,0,0" />
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="8" Background="#0C3426" BorderBrush="#059669" BorderThickness="1" VerticalAlignment="Center">
+                                                <Image Source="/Assets/Icons/33_cloud_download.png" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Duplicates (Excluded) -->
+                                    <Border Grid.Column="2" Margin="3,0" CornerRadius="12" BorderBrush="#B45309" BorderThickness="1.2" Padding="12,10">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#241B0A" Offset="0" />
+                                                <GradientStop Color="#120E05" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{DynamicResource Loc.Imp.DupCount}" FontSize="11" Foreground="#FDE68A" />
+                                                <TextBlock Text="{Binding DuplicatesCount}" FontSize="20" FontWeight="Bold" Foreground="#F59E0B" Margin="0,4,0,0" />
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="8" Background="#38250A" BorderBrush="#D97706" BorderThickness="1" VerticalAlignment="Center">
+                                                <Image Source="/Assets/Icons/12_copy_stack.png" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Needs Review -->
+                                    <Border Grid.Column="3" Margin="3,0" CornerRadius="12" BorderBrush="#B91C1C" BorderThickness="1.2" Padding="12,10">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#240D14" Offset="0" />
+                                                <GradientStop Color="#16080C" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{DynamicResource Loc.Imp.ReviewCount}" FontSize="11" Foreground="#FCA5A5" />
+                                                <TextBlock Text="{Binding NeedsReviewCount}" FontSize="20" FontWeight="Bold" Foreground="#EF4444" Margin="0,4,0,0" />
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="8" Background="#38101C" BorderBrush="#DC2626" BorderThickness="1" VerticalAlignment="Center">
+                                                <Image Source="/Assets/Icons/37_alert_triangle.png" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Rejected / Skipped (Strict Missing Credentials) -->
+                                    <Border Grid.Column="4" Margin="4,0,0,0" CornerRadius="12" BorderBrush="#7C3AED" BorderThickness="1.2" Padding="12,10">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#201136" Offset="0" />
+                                                <GradientStop Color="#10081C" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{DynamicResource Loc.Imp.RejectedCount}" FontSize="11" Foreground="#C4B5FD" />
+                                                <TextBlock Text="{Binding RejectedItemsCount}" FontSize="20" FontWeight="Bold" Foreground="#A78BFA" Margin="0,4,0,0" />
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="8" Background="#2E1065" BorderBrush="#7C3AED" BorderThickness="1" VerticalAlignment="Center">
+                                                <Image Source="/Assets/Icons/39_cancel_circle.png" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+
+                                <!-- Rejected Records Quick Toggle Alert Strip -->
+                                <Border Margin="0,12,0,0" Padding="14,10" CornerRadius="10" Background="#160D26" BorderBrush="#5B21B6" BorderThickness="1" Visibility="{Binding HasRejectedRecords, Converter={StaticResource BoolToVis}}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Image Source="/Assets/Icons/37_alert_triangle.png" Width="15" Height="15" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc.Imp.RejectedNotice}" FontSize="11.5" Foreground="#DDD6FE" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Command="{Binding ToggleRejectedRecordsCommand}" Height="28" Padding="14,0" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#2E1065" BorderBrush="#7C3AED" BorderThickness="1.2" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{DynamicResource Loc.Imp.ViewRejected}" FontSize="11" FontWeight="SemiBold" Foreground="#DDD6FE" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Preview & Review Section -->
+                        <Border CornerRadius="14" Background="#0C1832" BorderBrush="#1E3156" BorderThickness="1.2" Padding="20,18" Margin="0,0,0,16">
+                            <StackPanel>
+                                <!-- Header with Filter tabs and Selection buttons Matching Mockup -->
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Category Filters -->
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="{DynamicResource Loc.Common.All}" Command="{Binding SetFilterCommand}" CommandParameter="All" Margin="0,0,6,0" Padding="14,5" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#101F3D" BorderBrush="#203E70" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Content="{DynamicResource Loc.Imp.TabWeb}" Command="{Binding SetFilterCommand}" CommandParameter="Websites" Margin="0,0,6,0" Padding="14,5" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#101F3D" BorderBrush="#203E70" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Content="{DynamicResource Loc.Imp.TabApps}" Command="{Binding SetFilterCommand}" CommandParameter="Apps" Margin="0,0,6,0" Padding="14,5" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#101F3D" BorderBrush="#203E70" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Content="{DynamicResource Loc.Imp.TabLic}" Command="{Binding SetFilterCommand}" CommandParameter="Licenses" Margin="0,0,6,0" Padding="14,5" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#101F3D" BorderBrush="#203E70" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Content="{DynamicResource Loc.Common.Notes}" Command="{Binding SetFilterCommand}" CommandParameter="Notes" Margin="0,0,6,0" Padding="14,5" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#101F3D" BorderBrush="#203E70" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Content="{DynamicResource Loc.Imp.TabDups}" Command="{Binding SetFilterCommand}" CommandParameter="Duplicates" Margin="0,0,6,0" Padding="14,5" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#101F3D" BorderBrush="#203E70" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Content="{DynamicResource Loc.Imp.ReviewCount}" Command="{Binding SetFilterCommand}" CommandParameter="NeedsReview" Margin="0,0,6,0" Padding="14,5" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#101F3D" BorderBrush="#203E70" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </StackPanel>
+
+                                    <!-- Selection shortcuts -->
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="{DynamicResource Loc.Imp.SelectAll}" Command="{Binding SelectAllCommand}" Height="30" Margin="0,0,6,0" Padding="12,0" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#102040" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Content="{DynamicResource Loc.Imp.DeselectAll}" Command="{Binding DeselectAllCommand}" Height="30" Padding="12,0" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#102040" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Items List -->
+                                <ListView VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.IsVirtualizingWhenGrouping="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" x:Name="ImportItemsList" MouseDoubleClick="OnReviewSelected" ItemsSource="{Binding DisplayedItems}" MaxHeight="450" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="Padding" Value="0"/>
+                                            <Setter Property="Margin" Value="0,0,0,6"/>
+                                            <Setter Property="Background" Value="Transparent"/>
+                                            <Setter Property="BorderThickness" Value="0"/>
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ListViewItem">
+                                                        <ContentPresenter />
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                    <ListView.GroupStyle>
+                                        <GroupStyle><GroupStyle.Panel><ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate></GroupStyle.Panel><GroupStyle.HeaderTemplate><DataTemplate>
+                                            <TextBlock Text="{Binding Name}" Foreground="#93C5FD" FontSize="14" FontWeight="Bold" Margin="4,14,4,8" />
+                                        </DataTemplate></GroupStyle.HeaderTemplate></GroupStyle>
+                                    </ListView.GroupStyle>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="10" Padding="14,10" Background="#091326" BorderBrush="#1C2E52" BorderThickness="1">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="140" />
+                                                        <ColumnDefinition Width="180" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" Margin="0,0,10,0" />
+
+                                                    <!-- Category Badge -->
+                                                    <Border Grid.Column="1" Background="#12254B" BorderBrush="#254680" BorderThickness="1" CornerRadius="6" Padding="8,4" Margin="0,0,10,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                                        <TextBlock Text="{Binding TypeNameAr}" Foreground="#93C5FD" FontSize="11" FontWeight="SemiBold" />
+                                                    </Border>
+
+                                                    <!-- Title -->
+                                                    <TextBlock Grid.Column="2" Text="{Binding DisplayTitle}" ToolTip="{Binding SourceFile}" Foreground="White" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0" TextTrimming="CharacterEllipsis" />
+
+                                                    <!-- Secondary text -->
+                                                    <TextBlock Grid.Column="3" Text="{Binding SecretDisplay}" Foreground="#94A3B8" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" TextAlignment="Right" />
+
+                                                    <StackPanel Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                        <TextBlock Text="{Binding StatusDisplay}" Foreground="#FBBF24" FontSize="11" ToolTip="{Binding ReviewReason}" />
+                                                        <Button Style="{StaticResource Button.Compact}" Content="{DynamicResource Loc.Imp.ReviewEdit}" Click="OnReviewClick" Padding="8,3" Margin="0,5,0,0" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Rejected Records Review Panel (Strict Rule Auditing) -->
+                        <Border CornerRadius="14" Background="#130D20" BorderBrush="#4C1D95" BorderThickness="1.2" Padding="20,18" Margin="0,0,0,16" Visibility="{Binding ShowRejectedRecords, Converter={StaticResource BoolToVis}}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Image Source="/Assets/Icons/39_cancel_circle.png" Width="18" Height="18" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
+                                        <TextBlock Text="{DynamicResource Loc.Imp.RejectedModalTitle}" FontSize="15" FontWeight="Bold" Foreground="#DDD6FE" VerticalAlignment="Center" />
+                                        <Border Background="#2E1065" BorderBrush="#7C3AED" BorderThickness="1" CornerRadius="10" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Foreground="#C4B5FD" FontSize="11" FontWeight="Bold">
+                                                <Run Text="{Binding RejectedItemsCount, Mode=OneWay}" /><Run Text="{DynamicResource Loc.Imp.RecordsSuffix}" />
+                                            </TextBlock>
+                                        </Border>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Command="{Binding ToggleRejectedRecordsCommand}" Height="28" Padding="14,0" Cursor="Hand">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="#2E1065" BorderBrush="#7C3AED" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                    <TextBlock Text="{DynamicResource Loc.Imp.CloseList}" FontSize="11" FontWeight="SemiBold" Foreground="#DDD6FE" VerticalAlignment="Center" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </Grid>
+
+                                <TextBlock Text="{DynamicResource Loc.Imp.RejectedModalDesc}" Foreground="#A78BFA" FontSize="11.5" Margin="0,0,0,12" TextWrapping="Wrap" />
+
+                                <ListView ItemsSource="{Binding RejectedRecords}" MaxHeight="300" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="Padding" Value="0"/>
+                                            <Setter Property="Margin" Value="0,0,0,6"/>
+                                            <Setter Property="Background" Value="Transparent"/>
+                                            <Setter Property="BorderThickness" Value="0"/>
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ListViewItem">
+                                                        <ContentPresenter />
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="8" Padding="12,8" Background="#0C0816" BorderBrush="#2E1065" BorderThickness="1">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="60" />
+                                                        <ColumnDefinition Width="140" />
+                                                        <ColumnDefinition Width="180" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center">
+                                                        <Run Text="{DynamicResource Loc.Imp.RowPrefix}" /><Run Text="{Binding SourceRecordIndex, Mode=OneWay}" />
+                                                    </TextBlock>
+                                                    <TextBlock Grid.Column="1" Text="{Binding DisplayTitle}" Foreground="White" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding MaskedIdentifier}" Foreground="#94A3B8" FontSize="11.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" TextAlignment="Right" Margin="0,0,10,0" />
+                                                    <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding RejectionReason}" Foreground="#F87171" FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{Binding SuggestedAction}" Foreground="#94A3B8" FontSize="10.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                                    </StackPanel>
+                                                    <Border Grid.Column="4" Background="#1E1B4B" BorderBrush="#4338CA" BorderThickness="1" CornerRadius="6" Padding="6,2" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding SourceFile}" Foreground="#818CF8" FontSize="10.5" MaxWidth="120" TextTrimming="CharacterEllipsis" />
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </StackPanel>
+                        </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Fixed Sticky Bottom Save Bar (Always Visible) -->
+                        <Border Grid.Row="1" Background="#0A1224" BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,1,0,0" Padding="24,12" Visibility="{Binding HasLoadedItems, Converter={StaticResource BoolToVis}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Summary & Status Info -->
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding StickySummaryText}" Foreground="White" FontSize="13.5" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding StickySubtitleText}" Foreground="#94A3B8" FontSize="11.5" Margin="0,3,0,0" />
+                                </StackPanel>
+
+                                <!-- Action Button & Progress -->
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ProgressBar Value="{Binding ImportProgress}" Maximum="100" Width="140" Height="8" Margin="0,0,16,0"
+                                                 Visibility="{Binding IsImporting, Converter={StaticResource BoolToVis}}"
+                                                 Foreground="{StaticResource Brush.Success}" Background="#132344" />
+
+                                    <Button Content="{Binding StickySaveButtonText}"
+                                            Command="{Binding ExecuteImportCommand}"
+                                            IsEnabled="{Binding CanExecuteImport}"
+                                            Height="40" MinWidth="260" Cursor="Hand">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border CornerRadius="20" Padding="20,0">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                            <GradientStop Color="#1E72FE" Offset="0" />
+                                                            <GradientStop Color="#0B56DC" Offset="1" />
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <TextBlock Text="{TemplateBinding Content}" FontSize="13" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- TAB 2: Vault Export Hub -->
+                <TabItem>
+                    <TabItem.Header>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="/Assets/Icons/export.png" Width="16" Height="16" Margin="0,0,7,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                            <TextBlock Text="{DynamicResource Loc.Imp.TabExport}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </TabItem.Header>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20,12">
+                        <!-- Vault Export Hub Card -->
+                        <Border CornerRadius="14" Background="#0C1832" BorderBrush="#1E3156" BorderThickness="1.2" Padding="18,12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Image Source="/Assets/Icons/export.png" Width="20" Height="20" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc.Imp.ExportHubTitle}" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <TextBlock Text="{DynamicResource Loc.Imp.ExportHubSub}" FontSize="11" Foreground="{StaticResource Brush.TextMuted}" Margin="30,3,0,0" />
+                                    </StackPanel>
+
+                                    <!-- Quick workbook button on top header right -->
+                                    <Button Grid.Column="1" Command="{Binding ExportCleanupWorkbookCommand}" IsEnabled="{Binding IsExporting, Converter={StaticResource BoolToInvVis}}" Height="34" Padding="14,0" Cursor="Hand" ToolTip="{DynamicResource Loc.Imp.WorkbookTip}">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="#064E3B" BorderBrush="#059669" BorderThickness="1" CornerRadius="17" Padding="{TemplateBinding Padding}">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Image Source="/Assets/Icons/cleanup.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                        <TextBlock Text="{DynamicResource Loc.Imp.WorkbookBtn}" FontSize="11.5" FontWeight="Bold" Foreground="#6EE7B7" VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </Grid>
+
+                                <!-- Format Selection Pills / RadioButtons -->
+                                <Border Background="#091326" BorderBrush="#1C2E52" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Loc.Imp.ChooseFormat}" FontSize="12" FontWeight="SemiBold" Foreground="#93C5FD" Margin="0,0,0,10" />
+                                        
+                                        <WrapPanel Orientation="Horizontal">
+                                            <!-- Excel XLSX -->
+                                            <RadioButton GroupName="ExportFormatGroup" IsChecked="{Binding IsFormatXlsx}" Margin="0,0,16,6" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/Assets/Icons/05_document_blue.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                    <TextBlock Text="Excel (.xlsx)" FontWeight="SemiBold" Foreground="White" FontSize="12" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc.Imp.FmtXlsx}" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                                </StackPanel>
+                                            </RadioButton>
+
+                                            <!-- Canonical CSV -->
+                                            <RadioButton GroupName="ExportFormatGroup" IsChecked="{Binding IsFormatCsv}" Margin="0,0,16,6" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/Assets/Icons/27_csv_file.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc.Imp.FmtCsvName}" FontWeight="SemiBold" Foreground="White" FontSize="12" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc.Imp.FmtCsvDesc}" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                                </StackPanel>
+                                            </RadioButton>
+
+                                            <!-- JSON -->
+                                            <RadioButton GroupName="ExportFormatGroup" IsChecked="{Binding IsFormatJson}" Margin="0,0,16,6" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/Assets/Icons/10_database.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                    <TextBlock Text="JSON" FontWeight="SemiBold" Foreground="White" FontSize="12" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc.Imp.FmtJson}" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                                </StackPanel>
+                                            </RadioButton>
+
+                                            <!-- XML -->
+                                            <RadioButton GroupName="ExportFormatGroup" IsChecked="{Binding IsFormatXml}" Margin="0,0,16,6" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/Assets/Icons/05_document_blue.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                    <TextBlock Text="XML" FontWeight="SemiBold" Foreground="White" FontSize="12" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc.Imp.FmtXml}" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                                </StackPanel>
+                                            </RadioButton>
+
+                                            <!-- HTML -->
+                                            <RadioButton GroupName="ExportFormatGroup" IsChecked="{Binding IsFormatHtml}" Margin="0,0,16,6" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/Assets/Icons/02_globe.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc.Imp.FmtHtmlName}" FontWeight="SemiBold" Foreground="White" FontSize="12" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc.Imp.FmtHtmlDesc}" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                                </StackPanel>
+                                            </RadioButton>
+
+                                            <!-- TXT -->
+                                            <RadioButton GroupName="ExportFormatGroup" IsChecked="{Binding IsFormatTxt}" Margin="0,0,16,6" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/Assets/Icons/26_txt_file.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc.Imp.FmtTxtName}" FontWeight="SemiBold" Foreground="White" FontSize="12" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc.Imp.FmtTxtDesc}" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                                </StackPanel>
+                                            </RadioButton>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Security Options & Warning Banner -->
+                                <Border Background="#091326" BorderBrush="#1C2E52" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <CheckBox IsChecked="{Binding ExportIncludeSensitive}" VerticalAlignment="Center">
+                                                <TextBlock Text="{DynamicResource Loc.Imp.IncludeSecrets}" Foreground="#F87171" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            </CheckBox>
+                                            <TextBlock Text="{DynamicResource Loc.Imp.IncludeSecretsSub}" Foreground="#94A3B8" FontSize="11" Margin="24,3,0,0" />
+                                        </StackPanel>
+
+                                        <!-- Sensitive warning alert -->
+                                        <Border Grid.Column="1" Background="#260D14" BorderBrush="#B91C1C" BorderThickness="1" CornerRadius="8" Padding="10,6" Visibility="{Binding ExportIncludeSensitive, Converter={StaticResource BoolToVis}}" VerticalAlignment="Center" Margin="14,0,0,0">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Image Source="/Assets/Icons/37_alert_triangle.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                <TextBlock Text="{DynamicResource Loc.Imp.PlaintextWarn}" Foreground="#EF4444" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Export Actions & Status -->
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Status / Progress -->
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding ExportStatusMessage}" Foreground="#38BDF8" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    </StackPanel>
+
+                                    <!-- Action Buttons -->
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <!-- Main Export Button -->
+                                        <Button Command="{Binding ExportCommand}" IsEnabled="{Binding IsExporting, Converter={StaticResource BoolToInvVis}}" Height="38" Padding="20,0" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border CornerRadius="19" Padding="{TemplateBinding Padding}">
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                <GradientStop Color="#2563EB" Offset="0" />
+                                                                <GradientStop Color="#1D4ED8" Offset="1" />
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                            <Image Source="/Assets/Icons/export.png" Width="14" Height="14" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                                            <TextBlock Text="{DynamicResource Loc.Imp.ExportNowBtn}" FontSize="12.5" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </Grid>
+
+        <!-- Right Navigation Sidebar -->
+        <views:NavigationSidebarView Grid.Column="1" Background="{StaticResource Brush.Sidebar}" />
+    </Grid>
+</UserControl>

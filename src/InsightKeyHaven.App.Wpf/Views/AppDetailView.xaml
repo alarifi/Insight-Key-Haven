@@ -1,0 +1,447 @@
+<UserControl x:Class="InsightKeyHaven.App.Wpf.Views.AppDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:InsightKeyHaven.App.Wpf.Views"
+             FlowDirection="{DynamicResource Loc.FlowDirection}">
+    <Grid Background="{StaticResource Brush.AppBackground}" FlowDirection="LeftToRight">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" FlowDirection="{DynamicResource Loc.FlowDirection}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="74" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar -->
+            <Border Grid.Row="0" Background="{StaticResource Brush.TopBar}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="24,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#12254B" BorderBrush="#254680" BorderThickness="1" CornerRadius="10" Width="38" Height="38" Margin="0,0,12,0" VerticalAlignment="Center">
+                            <Image Source="/Assets/Icons/03_apps_grid.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Loc.AppDet.Title}" FontSize="20" FontWeight="Bold" Foreground="White" />
+                            <TextBlock Text="{DynamicResource Loc.AppDet.Subtitle}" FontSize="11" Foreground="{StaticResource Brush.TextMuted}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Cancel Button -->
+                        <Button Command="{Binding CancelCommand}" Height="36" Padding="18,0" Margin="0,0,10,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="#102040" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                        <TextBlock Text="{DynamicResource Loc.Common.Cancel}" FontSize="12.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- Save Button -->
+                        <Button Command="{Binding SaveCommand}" Height="36" Padding="22,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#1E72FE" Offset="0" />
+                                                <GradientStop Color="#0B56DC" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <TextBlock Text="{DynamicResource Loc.Common.SaveChanges}" FontSize="13" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Content Full Width Responsive Layout -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,20">
+                <StackPanel>
+                    <!-- Basic Info Card -->
+                    <Border CornerRadius="14" Background="#0C1832" BorderBrush="#1E3156" BorderThickness="1.2" Padding="22,18" Margin="0,0,0,16">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,14">
+                                <Border Width="42" Height="42" CornerRadius="10" Background="#12254B" BorderBrush="#254680" BorderThickness="1" Margin="0,0,12,0">
+                                    <Image Source="{Binding AppIconSource, FallbackValue='/Assets/Icons/03_apps_grid.png'}" Width="26" Height="26" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.BasicInfo}" FontSize="16" FontWeight="Bold" Foreground="White" />
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.ExeHint}" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <TextBlock Text="{DynamicResource Loc.AppDet.ExePath}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" Text="{Binding ExecutablePath, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" Margin="0,0,8,0" />
+                                <Button Grid.Column="1" Command="{Binding BrowseExecutableCommand}" Height="36" Padding="14,0" Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="#132952" BorderBrush="#2D5AA6" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/Assets/Icons/folder.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc.AppDet.BrowseExe}" FontSize="12" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+
+                            <TextBlock Text="{DynamicResource Loc.AppDet.AppName}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.Vendor}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                    <TextBox Text="{Binding Vendor, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.Category}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                    <TextBox Text="{Binding Category, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.ProductCode}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                    <TextBox Text="{Binding ProductCode, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.DownloadUrl}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                    <TextBox Text="{Binding DownloadUrl, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Text="{DynamicResource Loc.Common.TagsHint}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding Tags, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
+
+                            <TextBlock Text="{DynamicResource Loc.Common.Notes}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" Height="70" Padding="12,8" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Accounts Section -->
+                    <Border CornerRadius="14" Background="#0C1832" BorderBrush="#1E3156" BorderThickness="1.2" Padding="22,18" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="/Assets/Icons/22_user_profile.png" Width="18" Height="18" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.AccountsTitle}" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="{DynamicResource Loc.Common.PlusAddAccount}" Command="{Binding OpenAddAccountCommand}" Height="32" Padding="14,0" Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="#102040" BorderBrush="#254A88" BorderThickness="1" CornerRadius="16" Padding="{TemplateBinding Padding}">
+                                                <TextBlock Text="{TemplateBinding Content}" FontSize="12" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+
+                            <!-- Add Account Inline Box -->
+                            <Border Background="#091326" BorderBrush="#1C2E52" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,14" Visibility="{Binding ShowAddAccountDialog, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.NewAccountTitle}" FontWeight="Bold" Foreground="White" Margin="0,0,0,10" />
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                            <TextBlock Text="{DynamicResource Loc.AppDet.AccountLabel}" FontSize="11.5" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                            <TextBox Text="{Binding NewAccountLabel, UpdateSourceTrigger=PropertyChanged}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                            <TextBlock Text="{DynamicResource Loc.Common.Email}" FontSize="11.5" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                            <TextBox Text="{Binding NewAccountEmail, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                            <TextBlock Text="{DynamicResource Loc.Common.Username}" FontSize="11.5" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                            <TextBox Text="{Binding NewAccountUsername, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                            <TextBlock Text="{DynamicResource Loc.Common.Password}" FontSize="11.5" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                            <TextBox Text="{Binding NewAccountPassword, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                        <Button Content="{DynamicResource Loc.Common.Cancel}" Command="{Binding CancelAddAccountCommand}" Height="30" Padding="14,0" Margin="0,0,8,0" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#102040" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Content="{DynamicResource Loc.Common.ConfirmSaveAccount}" Command="{Binding ConfirmAddAccountCommand}" Height="30" Padding="16,0" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                <GradientStop Color="#1E72FE" Offset="0" />
+                                                                <GradientStop Color="#0B56DC" Offset="1" />
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="12" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Accounts List -->
+                            <ItemsControl ItemsSource="{Binding Accounts}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#091326" BorderBrush="#1C2E52" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Label}" FontWeight="Bold" FontSize="13.5" Foreground="White" Margin="0,0,10,0" />
+                                                        <TextBlock Text="{Binding Email}" FontSize="12" Foreground="#94A3B8" FlowDirection="LeftToRight" VerticalAlignment="Center" />
+                                                    </StackPanel>
+
+                                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{DynamicResource Loc.Common.PasswordLabel}" FontSize="12" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                                        <TextBlock Text="{Binding PasswordPlain}" Visibility="{Binding IsPasswordRevealed, Converter={StaticResource BoolToVis}}" FontSize="13" Foreground="#60A5FA" FontFamily="Consolas" VerticalAlignment="Center" Margin="0,0,8,0" FlowDirection="LeftToRight" />
+                                                        <TextBlock Text="{Binding PasswordMasked}" Visibility="{Binding IsPasswordRevealed, Converter={StaticResource BoolToInvVis}}" FontSize="13" Foreground="#94A3B8" FontFamily="Consolas" VerticalAlignment="Center" Margin="0,0,8,0" />
+
+                                                        <Button Content="{DynamicResource Loc.Common.Show}" Visibility="{Binding IsPasswordRevealed, Converter={StaticResource BoolToInvVis}}" Command="{Binding RevealPasswordCommand}" Height="26" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border Background="#102040" BorderBrush="#203E70" BorderThickness="1" CornerRadius="13" Padding="{TemplateBinding Padding}">
+                                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                        <Button Content="{DynamicResource Loc.Common.Hide}" Visibility="{Binding IsPasswordRevealed, Converter={StaticResource BoolToVis}}" Command="{Binding HidePasswordCommand}" Height="26" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border Background="#102040" BorderBrush="#203E70" BorderThickness="1" CornerRadius="13" Padding="{TemplateBinding Padding}">
+                                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                        <Button Content="{DynamicResource Loc.Common.Copy}" Command="{Binding CopyPasswordCommand}" Height="26" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border Background="#102040" BorderBrush="#203E70" BorderThickness="1" CornerRadius="13" Padding="{TemplateBinding Padding}">
+                                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                                <Button Grid.Column="1" Content="{DynamicResource Loc.Common.Delete}" VerticalAlignment="Center" Command="{Binding DataContext.DeleteAccountCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" Height="28" Padding="12,0" Cursor="Hand">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="#25121E" BorderBrush="#5E2338" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                                <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#FF6B8B" VerticalAlignment="Center" />
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- License Pool Section Matching Mockup -->
+                    <Border CornerRadius="14" Background="#0C1832" BorderBrush="#1E3156" BorderThickness="1.2" Padding="22,18" Margin="0,0,0,20">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="/Assets/Icons/04_document_gold.png" Width="18" Height="18" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.LicensePool}" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="{DynamicResource Loc.AppDet.AddLicense}" Command="{Binding OpenAddLicenseCommand}" Height="32" Padding="14,0" Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="#102040" BorderBrush="#254A88" BorderThickness="1" CornerRadius="16" Padding="{TemplateBinding Padding}">
+                                                <TextBlock Text="{TemplateBinding Content}" FontSize="12" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+
+                            <!-- Add License Inline Box -->
+                            <Border Background="#091326" BorderBrush="#1C2E52" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,14" Visibility="{Binding ShowAddLicenseDialog, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.NewLicenseTitle}" FontWeight="Bold" Foreground="White" Margin="0,0,0,10" />
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                            <TextBlock Text="{DynamicResource Loc.AppDet.LicenseType}" FontSize="11.5" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                            <TextBox Text="{Binding NewLicenseType, UpdateSourceTrigger=PropertyChanged}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                            <TextBlock Text="{DynamicResource Loc.AppDet.Serial}" FontSize="11.5" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                            <TextBox Text="{Binding NewSerial, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <TextBlock Text="{DynamicResource Loc.AppDet.ActivationCode}" FontSize="11.5" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                    <TextBox Text="{Binding NewActivationCode, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" Margin="0,0,0,12" />
+
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                        <Button Content="{DynamicResource Loc.Common.Cancel}" Command="{Binding CancelAddLicenseCommand}" Height="30" Padding="14,0" Margin="0,0,8,0" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#102040" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Content="{DynamicResource Loc.AppDet.ConfirmSaveLicense}" Command="{Binding ConfirmAddLicenseCommand}" Height="30" Padding="16,0" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                <GradientStop Color="#1E72FE" Offset="0" />
+                                                                <GradientStop Color="#0B56DC" Offset="1" />
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="12" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Licenses List -->
+                            <ItemsControl ItemsSource="{Binding Licenses}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#091326" BorderBrush="#1C2E52" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding LicenseType}" FontWeight="Bold" FontSize="13.5" Foreground="White" Margin="0,0,10,0" />
+                                                        <Border Background="#102844" BorderBrush="#1E4D80" BorderThickness="1" CornerRadius="6" Padding="8,2" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding Status}" FontSize="11" Foreground="#38BDF8" FontWeight="SemiBold" />
+                                                        </Border>
+                                                    </StackPanel>
+
+                                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{DynamicResource Loc.AppDet.SerialLabel}" FontSize="12" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                                        <TextBlock Text="{Binding SerialPlain}" Visibility="{Binding IsSerialRevealed, Converter={StaticResource BoolToVis}}" FontSize="13" Foreground="#60A5FA" FontFamily="Consolas" VerticalAlignment="Center" Margin="0,0,8,0" FlowDirection="LeftToRight" />
+                                                        <TextBlock Text="{Binding SerialMasked}" Visibility="{Binding IsSerialRevealed, Converter={StaticResource BoolToInvVis}}" FontSize="13" Foreground="#94A3B8" FontFamily="Consolas" VerticalAlignment="Center" Margin="0,0,8,0" />
+
+                                                        <Button Content="{DynamicResource Loc.Common.Show}" Visibility="{Binding IsSerialRevealed, Converter={StaticResource BoolToInvVis}}" Command="{Binding RevealSerialCommand}" Height="26" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border Background="#102040" BorderBrush="#203E70" BorderThickness="1" CornerRadius="13" Padding="{TemplateBinding Padding}">
+                                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                        <Button Content="{DynamicResource Loc.Common.Hide}" Visibility="{Binding IsSerialRevealed, Converter={StaticResource BoolToVis}}" Command="{Binding HideSerialCommand}" Height="26" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border Background="#102040" BorderBrush="#203E70" BorderThickness="1" CornerRadius="13" Padding="{TemplateBinding Padding}">
+                                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                        <Button Content="{DynamicResource Loc.Common.Copy}" Command="{Binding CopySerialCommand}" Height="26" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border Background="#102040" BorderBrush="#203E70" BorderThickness="1" CornerRadius="13" Padding="{TemplateBinding Padding}">
+                                                                        <TextBlock Text="{TemplateBinding Content}" FontSize="11" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                                <Button Grid.Column="1" Content="{DynamicResource Loc.Common.Delete}" VerticalAlignment="Center" Command="{Binding DataContext.DeleteLicenseCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" Height="28" Padding="12,0" Cursor="Hand">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="#25121E" BorderBrush="#5E2338" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                                <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#FF6B8B" VerticalAlignment="Center" />
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

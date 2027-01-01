@@ -1,0 +1,495 @@
+<UserControl x:Class="InsightKeyHaven.App.Wpf.Views.AppsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:InsightKeyHaven.App.Wpf.Views"
+             xmlns:vm="clr-namespace:InsightKeyHaven.App.Wpf.ViewModels"
+             FlowDirection="{DynamicResource Loc.FlowDirection}">
+    <Grid Background="{StaticResource Brush.AppBackground}" FlowDirection="{DynamicResource Loc.OuterFlowDirection}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="280" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Main Apps Content Column -->
+        <Grid Grid.Column="0" FlowDirection="{DynamicResource Loc.FlowDirection}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="74" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar Matching Reference Mockup -->
+            <Border Grid.Row="0" Background="{StaticResource Brush.TopBar}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="24,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Title & Header Icon -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#12254B" BorderBrush="#254680" BorderThickness="1" CornerRadius="10" Width="38" Height="38" Margin="0,0,12,0" VerticalAlignment="Center">
+                            <Image Source="/Assets/Icons/03_apps_grid.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Loc.Apps.Title}" FontSize="20" FontWeight="Bold" Foreground="White" />
+                            <TextBlock Text="{DynamicResource Loc.Apps.Subtitle}" FontSize="11" Foreground="{StaticResource Brush.TextMuted}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Search Bar in Center -->
+                    <Border Grid.Column="1" Margin="20,0" Height="40" Background="#0C1426" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="20">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Image Grid.Column="0" Source="/Assets/Icons/search.png" Width="16" Height="16" Margin="14,0,8,0" Opacity="0.65" VerticalAlignment="Center" />
+                            <TextBox Grid.Column="1" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                     Background="Transparent" BorderThickness="0" Foreground="White"
+                                     FontSize="13" VerticalContentAlignment="Center" CaretBrush="White" />
+                            <Button Grid.Column="2" Content="✕" Width="26" Height="26" Margin="0,0,8,0"
+                                     Background="Transparent" BorderThickness="0" Foreground="{StaticResource Brush.TextMuted}"
+                                     Cursor="Hand" Command="{Binding ClearSearchCommand}"
+                                     Visibility="{Binding HasSearchText, Converter={StaticResource BoolToVis}}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="13">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!-- Quick Action Buttons in Top Bar: Add Application, Add Account -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Add Application Button -->
+                        <Button Command="{Binding AddCommand}" Height="36" Padding="14,0" Margin="4,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#1E72FE" Offset="0" />
+                                                <GradientStop Color="#0B56DC" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Image Source="/Assets/Icons/03_apps_grid.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc.Apps.AddApp}" FontSize="12.5" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- Add Account Button -->
+                        <Button Command="{Binding OpenAddAccountCommand}" Height="36" Padding="14,0" Margin="4,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#2563EB" Offset="0" />
+                                                <GradientStop Color="#1D4ED8" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Image Source="/Assets/Icons/user.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc.Common.PlusAddAccount}" FontSize="12.5" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content Area with Vendor Filter and Accordion List -->
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Vendor Filter Strip -->
+                <Border Grid.Row="0" Background="#081020" BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="24,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                            <Image Source="/Assets/Icons/09_cube_tools.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Loc.Apps.VendorsLabel}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- Vendor ComboBox Dropdown -->
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding VendorFilters}"
+                                  SelectedItem="{Binding SelectedVendorFilter}"
+                                  DisplayMemberPath="DisplayLabel"
+                                  Width="180" Height="30" Margin="0,0,10,0"
+                                  Background="#102042" Foreground="#93C5FD"
+                                  BorderBrush="#25477B" BorderThickness="1"
+                                  VerticalContentAlignment="Center" FontSize="12" FontWeight="SemiBold" />
+
+                        <!-- Quick 'الكل' Pill -->
+                        <Button Grid.Column="2" Command="{Binding SelectBrandCommand}" CommandParameter="{DynamicResource Loc.Common.All}"
+                                Height="28" Padding="14,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border CornerRadius="14" Padding="{TemplateBinding Padding}" Background="#112244" BorderBrush="#25477B" BorderThickness="1">
+                                        <TextBlock Text="{DynamicResource Loc.Common.All}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- Vendor Groups and Apps Accordion List -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="24,18">
+                    <ItemsControl ItemsSource="{Binding VendorGroups}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:VendorGroupViewModel}">
+                                <Border Margin="0,0,0,16" Background="#071126" BorderBrush="#182C54" BorderThickness="1.2" CornerRadius="12" Padding="14">
+                                    <StackPanel>
+                                        <!-- Vendor Group Header -->
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Vendor Icon and Name -->
+                                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Border Width="38" Height="38" CornerRadius="10" Background="#12234A" BorderBrush="#264782" BorderThickness="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                                                    <Image Source="{Binding VendorIconUri}" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                                </Border>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding VendorName}" FontSize="15" FontWeight="Bold" Foreground="White" />
+                                                    <TextBlock Text="{Binding Subtitle}" FontSize="11.5" Foreground="#8193B2" Margin="0,2,0,0" />
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <!-- Expand / Collapse Vendor Button -->
+                                            <Button Grid.Column="1" Command="{Binding ToggleExpandCommand}" Width="32" Height="32" Cursor="Hand" Background="Transparent" BorderThickness="0">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="#102042" BorderBrush="#203E70" BorderThickness="1" CornerRadius="16" Width="30" Height="30">
+                                                            <TextBlock Text="▲" FontSize="11" Foreground="#93C5FD" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                        </Grid>
+
+                                        <!-- Apps Under This Vendor -->
+                                        <ItemsControl ItemsSource="{Binding Apps}" Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVis}}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="{x:Type vm:AppRowViewModel}">
+                                                    <Border Margin="0,0,0,12" Background="#0A1633" BorderBrush="#1C3566" BorderThickness="1.2" CornerRadius="10" Padding="14,12">
+                                                        <StackPanel>
+                                                            <!-- App Card Header Row -->
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <!-- Chevron Toggle Button -->
+                                                                <Button Grid.Column="0" Command="{Binding ToggleExpandCommand}" Width="28" Height="28" Margin="0,0,10,0" Cursor="Hand" Background="Transparent" BorderThickness="0">
+                                                                    <Button.Template>
+                                                                        <ControlTemplate TargetType="Button">
+                                                                            <Border Background="#13254E" BorderBrush="#254A88" BorderThickness="1" CornerRadius="14" Width="26" Height="26">
+                                                                                <TextBlock Text="▼" FontSize="10" Foreground="#93C5FD" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                                            </Border>
+                                                                        </ControlTemplate>
+                                                                    </Button.Template>
+                                                                </Button>
+
+                                                                <!-- App Icon, Name, and Executable / Vendor Subtitle -->
+                                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                    <Border Width="38" Height="38" CornerRadius="9" Background="#142852" BorderBrush="#294D8E" BorderThickness="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                                                                        <Image Source="{Binding AppIconSource, FallbackValue='/Assets/Icons/03_apps_grid.png'}" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                                                    </Border>
+                                                                    <StackPanel VerticalAlignment="Center">
+                                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                            <TextBlock Text="{Binding DisplayName}" FontSize="14" FontWeight="Bold" Foreground="White" />
+                                                                            <Border Visibility="{Binding HasExecutable, Converter={StaticResource BoolToVis}}" Background="#0E294E" BorderBrush="#1E4B8A" BorderThickness="1" CornerRadius="6" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                                                <TextBlock Text="{Binding ExecutableName}" FontSize="10.5" FontFamily="Consolas" Foreground="#7DD3FC" FlowDirection="LeftToRight" />
+                                                                            </Border>
+                                                                        </StackPanel>
+                                                                        <TextBlock Text="{Binding Description}" FontSize="11.5" Foreground="#8193B2" Margin="0,2,0,0" />
+                                                                    </StackPanel>
+                                                                </StackPanel>
+
+                                                                <!-- Right Side Badges and Actions -->
+                                                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                    <!-- Account Count Badge -->
+                                                                    <Border Background="#0C224B" BorderBrush="#1D4791" BorderThickness="1" CornerRadius="13" Padding="10,4" Margin="0,0,8,0" VerticalAlignment="Center">
+                                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                            <Image Source="/Assets/Icons/user.png" Width="12" Height="12" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                                                            <TextBlock Text="{DynamicResource Loc.Apps.AccountsOpenParen}" FontSize="11" Foreground="#93C5FD" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                                            <TextBlock Text="{Binding AccountCount}" FontSize="11" Foreground="#93C5FD" FontWeight="Bold" VerticalAlignment="Center" />
+                                                                            <TextBlock Text=")" FontSize="11" Foreground="#93C5FD" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                                        </StackPanel>
+                                                                    </Border>
+
+                                                                    <!-- Edit App Button -->
+                                                                    <Button Command="{Binding EditAppCommand}" Height="28" Padding="12,0" Margin="4,0" Cursor="Hand">
+                                                                        <Button.Template>
+                                                                            <ControlTemplate TargetType="Button">
+                                                                                <Border Background="#102040" BorderBrush="#254980" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                                        <Image Source="/Assets/Icons/edit.png" Width="11" Height="11" Margin="0,0,5,0" VerticalAlignment="Center" Opacity="0.85" />
+                                                                                        <TextBlock Text="{DynamicResource Loc.Common.Edit}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                                                    </StackPanel>
+                                                                                </Border>
+                                                                            </ControlTemplate>
+                                                                        </Button.Template>
+                                                                    </Button>
+
+                                                                    <!-- Delete App Button -->
+                                                                    <Button Command="{Binding DeleteAppCommand}" Height="28" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                                        <Button.Template>
+                                                                            <ControlTemplate TargetType="Button">
+                                                                                <Border Background="#25121E" BorderBrush="#5E2338" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                                                                                    <Image Source="/Assets/Icons/delete.png" Width="12" Height="12" VerticalAlignment="Center" Opacity="0.85" />
+                                                                                </Border>
+                                                                            </ControlTemplate>
+                                                                        </Button.Template>
+                                                                    </Button>
+                                                                </StackPanel>
+                                                            </Grid>
+
+                                                            <!-- Expanded Detailed Tables Area -->
+                                                            <StackPanel Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVis}}" Margin="0,14,0,4">
+                                                                <Border Height="1" Background="#162B54" Margin="0,0,0,14" />
+
+                                                                <!-- SECTION 1: App Accounts (حسابات التطبيق) -->
+                                                                <Border Background="#061024" BorderBrush="#14264A" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
+                                                                    <StackPanel>
+                                                                        <!-- Section 1 Header -->
+                                                                        <Grid Margin="0,0,0,10">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="*" />
+                                                                                <ColumnDefinition Width="Auto" />
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                                <Image Source="/Assets/Icons/user.png" Width="15" Height="15" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                                                                <TextBlock Text="{DynamicResource Loc.Apps.AppAccountsHeader}" FontSize="13" FontWeight="Bold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                                            </StackPanel>
+                                                                            <Button Grid.Column="1" Command="{Binding AddAccountCommand}" Height="26" Padding="12,0" Cursor="Hand">
+                                                                                <Button.Template>
+                                                                                    <ControlTemplate TargetType="Button">
+                                                                                        <Border CornerRadius="13" Padding="{TemplateBinding Padding}" Background="#1E72FE">
+                                                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                                                <TextBlock Text="+" FontSize="13" FontWeight="Bold" Foreground="White" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                                                                                <TextBlock Text="{DynamicResource Loc.Common.AddAccount}" FontSize="11.5" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                                                                            </StackPanel>
+                                                                                        </Border>
+                                                                                    </ControlTemplate>
+                                                                                </Button.Template>
+                                                                            </Button>
+                                                                        </Grid>
+
+                                                                        <!-- Accounts Table Header -->
+                                                                        <Border Background="#0A1838" CornerRadius="6" Padding="8,6" Margin="0,0,0,6">
+                                                                            <Grid>
+                                                                                <Grid.ColumnDefinitions>
+                                                                                    <ColumnDefinition Width="35" />
+                                                                                    <ColumnDefinition Width="2*" />
+                                                                                    <ColumnDefinition Width="150" />
+                                                                                    <ColumnDefinition Width="120" />
+                                                                                    <ColumnDefinition Width="1.5*" />
+                                                                                    <ColumnDefinition Width="100" />
+                                                                                    <ColumnDefinition Width="80" />
+                                                                                </Grid.ColumnDefinitions>
+                                                                                <TextBlock Grid.Column="0" Text="#" FontSize="11" FontWeight="Bold" Foreground="#64748B" HorizontalAlignment="Center" />
+                                                                                <TextBlock Grid.Column="1" Text="{DynamicResource Loc.Apps.EmailCol}" FontSize="11" FontWeight="Bold" Foreground="#8193B2" />
+                                                                                <TextBlock Grid.Column="2" Text="{DynamicResource Loc.Common.Password}" FontSize="11" FontWeight="Bold" Foreground="#8193B2" />
+                                                                                <TextBlock Grid.Column="3" Text="{DynamicResource Loc.Apps.TotpCol}" FontSize="11" FontWeight="Bold" Foreground="#8193B2" HorizontalAlignment="Center" />
+                                                                                <TextBlock Grid.Column="4" Text="{DynamicResource Loc.Common.Notes}" FontSize="11" FontWeight="Bold" Foreground="#8193B2" />
+                                                                                <TextBlock Grid.Column="5" Text="{DynamicResource Loc.Apps.LastUsedCol}" FontSize="11" FontWeight="Bold" Foreground="#8193B2" HorizontalAlignment="Center" />
+                                                                                <TextBlock Grid.Column="6" Text="{DynamicResource Loc.Common.Actions}" FontSize="11" FontWeight="Bold" Foreground="#8193B2" HorizontalAlignment="Center" />
+                                                                            </Grid>
+                                                                        </Border>
+
+                                                                        <!-- Accounts Rows -->
+                                                                        <ItemsControl ItemsSource="{Binding Accounts}">
+                                                                            <ItemsControl.ItemTemplate>
+                                                                                <DataTemplate DataType="{x:Type vm:AppAccountRowViewModel}">
+                                                                                    <Border BorderBrush="#0F1E3D" BorderThickness="0,0,0,1" Padding="8,8">
+                                                                                        <Grid VerticalAlignment="Center">
+                                                                                            <Grid.ColumnDefinitions>
+                                                                                                <ColumnDefinition Width="35" />
+                                                                                                <ColumnDefinition Width="2*" />
+                                                                                                <ColumnDefinition Width="150" />
+                                                                                                <ColumnDefinition Width="120" />
+                                                                                                <ColumnDefinition Width="1.5*" />
+                                                                                                <ColumnDefinition Width="100" />
+                                                                                                <ColumnDefinition Width="80" />
+                                                                                            </Grid.ColumnDefinitions>
+
+                                                                                            <TextBlock Grid.Column="0" Text="{Binding RowIndex}" FontSize="11" Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                                                            <TextBlock Grid.Column="1" Text="{Binding AccountIdentifier}" FontSize="12" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis" />
+
+                                                                                            <!-- Password with Reveal/Hide -->
+                                                                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" FlowDirection="LeftToRight">
+                                                                                                <TextBlock Text="{Binding PasswordPlain}" Visibility="{Binding IsPasswordRevealed, Converter={StaticResource BoolToVis}}" FontSize="12" FontFamily="Consolas" Foreground="White" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                                                                <TextBlock Text="{Binding PasswordMasked}" Visibility="{Binding IsPasswordRevealed, Converter={StaticResource BoolToInvVis}}" FontSize="12" Foreground="#8193B2" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                                                                <Button Command="{Binding RevealPasswordCommand}" Visibility="{Binding IsPasswordRevealed, Converter={StaticResource BoolToInvVis}}" Width="22" Height="22" Background="Transparent" BorderThickness="0" Cursor="Hand">
+                                                                                                    <Image Source="/Assets/Icons/reveal.png" Width="13" Height="13" Opacity="0.8" />
+                                                                                                </Button>
+                                                                                                <Button Command="{Binding HidePasswordCommand}" Visibility="{Binding IsPasswordRevealed, Converter={StaticResource BoolToVis}}" Width="22" Height="22" Background="Transparent" BorderThickness="0" Cursor="Hand">
+                                                                                                    <Image Source="/Assets/Icons/hide.png" Width="13" Height="13" Opacity="0.8" />
+                                                                                                </Button>
+                                                                                            </StackPanel>
+
+                                                                                            <!-- TOTP Status Badge -->
+                                                                                            <Border Grid.Column="3" HorizontalAlignment="Center" CornerRadius="10" Padding="8,2"
+                                                                                                    Background="#0D3B2E" Visibility="{Binding HasTotp, Converter={StaticResource BoolToVis}}"
+                                                                                                    BorderBrush="#15803D"
+                                                                                                    BorderThickness="1">
+                                                                                                <TextBlock Text="{DynamicResource Loc.Apps.Enabled}" FontSize="10.5" FontWeight="SemiBold" Foreground="#4ADE80" />
+                                                                                            </Border>
+
+                                                                                            <TextBlock Grid.Column="4" Text="{Binding Notes}" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                                                            <TextBlock Grid.Column="5" Text="{Binding LastUsedDisplay}" FontSize="11" Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center" FlowDirection="LeftToRight" />
+
+                                                                                            <!-- Actions: AutoType, Copy & Delete -->
+                                                                                            <StackPanel Grid.Column="6" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                                                                <Button Command="{Binding AutoTypeCommand}" Width="24" Height="24" Margin="2,0" Background="#0D3B2E" BorderBrush="#15803D" BorderThickness="1" Cursor="Hand" ToolTip="{DynamicResource Loc.Apps.AutoTypeTip}">
+                                                                                                    <Button.Template>
+                                                                                                        <ControlTemplate TargetType="Button">
+                                                                                                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                                                                                                                <Image Source="/Assets/Icons/launch.png" Width="11" Height="11" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                                                                                            </Border>
+                                                                                                        </ControlTemplate>
+                                                                                                    </Button.Template>
+                                                                                                </Button>
+                                                                                                <Button Command="{Binding CopyPasswordCommand}" Width="24" Height="24" Margin="2,0" Background="#102246" BorderBrush="#204482" BorderThickness="1" Cursor="Hand" ToolTip="{DynamicResource Loc.Apps.CopyPassTip}">
+                                                                                                    <Button.Template>
+                                                                                                        <ControlTemplate TargetType="Button">
+                                                                                                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                                                                                                                <Image Source="/Assets/Icons/copy.png" Width="11" Height="11" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                                                                                            </Border>
+                                                                                                        </ControlTemplate>
+                                                                                                    </Button.Template>
+                                                                                                </Button>
+                                                                                                <Button Command="{Binding DataContext.DeleteAccountCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" Width="24" Height="24" Margin="2,0" Background="#26121C" BorderBrush="#5C1C2E" BorderThickness="1" Cursor="Hand" ToolTip="{DynamicResource Loc.Apps.DeleteAccTip}">
+                                                                                                    <Button.Template>
+                                                                                                        <ControlTemplate TargetType="Button">
+                                                                                                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                                                                                                                <Image Source="/Assets/Icons/delete.png" Width="11" Height="11" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                                                                                            </Border>
+                                                                                                        </ControlTemplate>
+                                                                                                    </Button.Template>
+                                                                                                </Button>
+                                                                                            </StackPanel>
+                                                                                        </Grid>
+                                                                                    </Border>
+                                                                                </DataTemplate>
+                                                                            </ItemsControl.ItemTemplate>
+                                                                        </ItemsControl>
+                                                                    </StackPanel>
+                                                                </Border>
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Empty State When No Apps -->
+                <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding HasItems, Converter={StaticResource BoolToInvVis}, FallbackValue=Collapsed}">
+                    <Border Width="80" Height="80" CornerRadius="20" Background="#0F1B36" BorderBrush="#223762" BorderThickness="1.5" HorizontalAlignment="Center" Margin="0,0,0,16">
+                        <Image Source="/Assets/Icons/03_apps_grid.png" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="{DynamicResource Loc.Apps.EmptyTitle}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White" />
+                    <TextBlock Text="{DynamicResource Loc.Apps.EmptySub}" FontSize="12.5" Foreground="{StaticResource Brush.TextMuted}" HorizontalAlignment="Center" Margin="0,6,0,20" />
+                    <Button Command="{Binding AddCommand}" Height="38" Padding="20,0" Cursor="Hand" HorizontalAlignment="Center">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border CornerRadius="19" Padding="{TemplateBinding Padding}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#1E72FE" Offset="0" />
+                                            <GradientStop Color="#0B56DC" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="+" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="{DynamicResource Loc.Apps.NewAppBtn}" FontSize="13" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Right Navigation Sidebar -->
+        <views:NavigationSidebarView Grid.Column="1" />
+
+        <!-- MODAL OVERLAY: Add Account -->
+        <Grid Grid.ColumnSpan="2" Background="#C0000000" Visibility="{Binding ShowAddAccountModal, Converter={StaticResource BoolToVis}}" FlowDirection="{DynamicResource Loc.FlowDirection}">
+            <Border Width="450" Background="#0C1732" BorderBrush="#254680" BorderThickness="1.5" CornerRadius="14" Padding="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Loc.Apps.ModalTitle}" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,16" />
+
+                    <!-- App Selector -->
+                    <TextBlock Text="{DynamicResource Loc.Apps.TargetApp}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                    <ComboBox ItemsSource="{Binding AvailableApps}" SelectedItem="{Binding SelectedAppForAccount}" DisplayMemberPath="Name" Height="34" Margin="0,0,0,12" Background="#112244" Foreground="White" BorderBrush="#25477B" />
+
+                    <!-- Label -->
+                    <TextBlock Text="{DynamicResource Loc.Apps.AccountLabelColon}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding NewAccountLabel}" Height="34" Margin="0,0,0,12" Background="#112244" Foreground="White" BorderBrush="#25477B" Padding="6,4" />
+
+                    <!-- Email -->
+                    <TextBlock Text="{DynamicResource Loc.Common.EmailColon}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding NewAccountEmail}" Height="34" Margin="0,0,0,12" Background="#112244" Foreground="White" BorderBrush="#25477B" Padding="6,4" FlowDirection="LeftToRight" />
+
+                    <!-- Username -->
+                    <TextBlock Text="{DynamicResource Loc.Common.UsernameColon}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding NewAccountUsername}" Height="34" Margin="0,0,0,12" Background="#112244" Foreground="White" BorderBrush="#25477B" Padding="6,4" FlowDirection="LeftToRight" />
+
+                    <!-- Password -->
+                    <TextBlock Text="{DynamicResource Loc.Common.PasswordColon}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding NewAccountPassword}" Height="34" Margin="0,0,0,12" Background="#112244" Foreground="White" BorderBrush="#25477B" Padding="6,4" FlowDirection="LeftToRight" />
+
+                    <!-- TOTP Secret -->
+                    <TextBlock Text="{DynamicResource Loc.Apps.TotpColon}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding NewAccountTotp}" Height="34" Margin="0,0,0,12" Background="#112244" Foreground="White" BorderBrush="#25477B" Padding="6,4" FlowDirection="LeftToRight" />
+
+                    <!-- Notes -->
+                    <TextBlock Text="{DynamicResource Loc.Common.NotesColon}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding NewAccountNotes}" Height="50" Margin="0,0,0,16" Background="#112244" Foreground="White" BorderBrush="#25477B" Padding="6,4" TextWrapping="Wrap" />
+
+                    <!-- Buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Button Command="{Binding ConfirmModalAccountCommand}" Content="{DynamicResource Loc.Apps.SaveAccount}" Width="110" Height="34" Margin="0,0,10,0" Background="#1E72FE" Foreground="White" FontWeight="Bold" />
+                        <Button Command="{Binding CancelModalAccountCommand}" Content="{DynamicResource Loc.Common.Cancel}" Width="80" Height="34" Background="#1D2A48" Foreground="#94A3B8" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+    </Grid>
+</UserControl>

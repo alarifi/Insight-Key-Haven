@@ -1,0 +1,177 @@
+<UserControl x:Class="InsightKeyHaven.App.Wpf.Views.TrashView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:InsightKeyHaven.App.Wpf.Views"
+             FlowDirection="{DynamicResource Loc.FlowDirection}">
+    <Grid Background="{StaticResource Brush.AppBackground}" FlowDirection="{DynamicResource Loc.OuterFlowDirection}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="280" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Main Trash Content Column -->
+        <Grid Grid.Column="0" FlowDirection="{DynamicResource Loc.FlowDirection}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="74" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar Matching Modern Design Standard -->
+            <Border Grid.Row="0" Background="{StaticResource Brush.TopBar}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="24,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Title & Header 3D Icon -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#22121E" BorderBrush="#522032" BorderThickness="1" CornerRadius="10" Width="38" Height="38" Margin="0,0,12,0" VerticalAlignment="Center">
+                            <Image Source="/Assets/Icons/16_trash.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Loc.Trash.Title}" FontSize="20" FontWeight="Bold" Foreground="White" />
+                            <TextBlock Text="{DynamicResource Loc.Trash.Subtitle}" FontSize="11" Foreground="{StaticResource Brush.TextMuted}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Empty Trash Action Button -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Command="{Binding EmptyTrashCommand}" IsEnabled="{Binding HasItems}" Height="38" Padding="18,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="#25121E" BorderBrush="#5E2338" BorderThickness="1.2" CornerRadius="19" Padding="{TemplateBinding Padding}">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Image Source="/Assets/Icons/delete.png" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" Opacity="0.9" />
+                                            <TextBlock Text="{DynamicResource Loc.Trash.EmptyBtn}" FontSize="12.5" FontWeight="Bold" Foreground="#FF6B8B" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Opacity" Value="0.85" />
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter Property="Opacity" Value="0.4" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Content Area -->
+            <Grid Grid.Row="1">
+                <!-- Virtualized ListBox -->
+                <ListBox ItemsSource="{Binding Items}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Padding="24,18"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         ScrollViewer.CanContentScroll="True"
+                         VirtualizingPanel.IsVirtualizing="True"
+                         VirtualizingPanel.VirtualizationMode="Recycling"
+                         VirtualizingPanel.ScrollUnit="Pixel"
+                         Visibility="{Binding HasItems, Converter={StaticResource BoolToVis}}">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0,0,0,10"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <ContentPresenter />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <!-- Card Matching Mockup -->
+                            <Border CornerRadius="12" Padding="16,14" Background="#0C1732" BorderBrush="#1C2E52" BorderThickness="1.2">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="BorderBrush" Value="#32508A" />
+                                                <Setter Property="Background" Value="#0F1C3C" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Right Info: 3D Trash Icon, Name, and Item Type Badge -->
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Width="42" Height="42" CornerRadius="10" Background="#22121E" BorderBrush="#4A1C2C" BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Center">
+                                            <Image Source="/Assets/Icons/16_trash.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding DisplayName}" FontSize="14.5" FontWeight="SemiBold" Foreground="White" />
+                                            <Border Background="#251420" BorderBrush="#501E30" BorderThickness="1" CornerRadius="6" Padding="8,2" HorizontalAlignment="Left" Margin="0,4,0,0">
+                                                <TextBlock Text="{Binding ItemTypeLabel}" FontSize="11" FontWeight="SemiBold" Foreground="#F472B6" />
+                                            </Border>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Left Actions: Restore & Permanent Delete -->
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <!-- Restore Pill Button -->
+                                        <Button Height="32" Padding="14,0" Margin="4,0" Cursor="Hand" Command="{Binding RestoreItemCommand}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#102040" BorderBrush="#254980" BorderThickness="1" CornerRadius="16" Padding="{TemplateBinding Padding}">
+                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                            <Image Source="/Assets/Icons/restore.png" Width="12" Height="12" Margin="0,0,6,0" VerticalAlignment="Center" Opacity="0.85" />
+                                                            <TextBlock Text="{DynamicResource Loc.Common.Restore}" FontSize="12" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+
+                                        <!-- Permanent Delete Pill Button -->
+                                        <Button Height="32" Padding="14,0" Margin="4,0" Cursor="Hand" Command="{Binding DeletePermanentCommand}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="#25121E" BorderBrush="#5E2338" BorderThickness="1" CornerRadius="16" Padding="{TemplateBinding Padding}">
+                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                            <Image Source="/Assets/Icons/delete.png" Width="12" Height="12" Margin="0,0,6,0" VerticalAlignment="Center" Opacity="0.85" />
+                                                            <TextBlock Text="{DynamicResource Loc.Common.DeleteForever}" FontSize="12" FontWeight="SemiBold" Foreground="#FF6B8B" VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Empty State Matching Modern Theme -->
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding HasItems, Converter={StaticResource BoolToInvVis}, FallbackValue=Collapsed}">
+                    <Border Width="80" Height="80" CornerRadius="20" Background="#1A121E" BorderBrush="#381D2C" BorderThickness="1.5" HorizontalAlignment="Center" Margin="0,0,0,16">
+                        <Image Source="/Assets/Icons/16_trash.png" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="{DynamicResource Loc.Trash.EmptyTitle}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White" />
+                    <TextBlock Text="{DynamicResource Loc.Trash.EmptySub}" FontSize="12.5" Foreground="{StaticResource Brush.TextMuted}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Right Navigation Sidebar -->
+        <views:NavigationSidebarView Grid.Column="1" />
+    </Grid>
+</UserControl>

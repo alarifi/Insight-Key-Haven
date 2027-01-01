@@ -1,0 +1,234 @@
+<UserControl x:Class="InsightKeyHaven.App.Wpf.Views.PaymentCardsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:InsightKeyHaven.App.Wpf.Views"
+             FlowDirection="{DynamicResource Loc.FlowDirection}">
+    <Grid Background="{StaticResource Brush.AppBackground}" FlowDirection="{DynamicResource Loc.OuterFlowDirection}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="280" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" FlowDirection="{DynamicResource Loc.FlowDirection}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="74" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar -->
+            <Border Grid.Row="0" Background="{StaticResource Brush.TopBar}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="24,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#12254B" BorderBrush="#254680" BorderThickness="1" CornerRadius="10" Width="38" Height="38" Margin="0,0,12,0" VerticalAlignment="Center">
+                            <Image Source="/Assets/Icons/49_payment_card.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Loc.Cards.Title}" FontSize="20" FontWeight="Bold" Foreground="White" />
+                            <TextBlock Text="{DynamicResource Loc.Cards.Subtitle}" FontSize="11" Foreground="{StaticResource Brush.TextMuted}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border Grid.Column="1" Margin="20,0" Height="40" Background="#0C1426" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="20">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Image Grid.Column="0" Source="/Assets/Icons/search.png" Width="16" Height="16" Margin="14,0,8,0" Opacity="0.65" VerticalAlignment="Center" />
+                            <TextBox Grid.Column="1" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" BorderThickness="0" Foreground="White" FontSize="13" VerticalContentAlignment="Center" CaretBrush="White" />
+                            <Button Grid.Column="2" Content="✕" Width="26" Height="26" Margin="0,0,8,0" Background="Transparent" BorderThickness="0" Foreground="{StaticResource Brush.TextMuted}" Cursor="Hand" Command="{Binding ClearSearchCommand}" Visibility="{Binding HasSearchText, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}" />
+                        </Grid>
+                    </Border>
+
+                    <Button Grid.Column="2" Command="{Binding AddCommand}" Height="36" Padding="16,0" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#1E72FE" Offset="0" />
+                                            <GradientStop Color="#0B56DC" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{DynamicResource Loc.Cards.AddBtn}" FontSize="12.5" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Cards List -->
+            <Grid Grid.Row="1">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,18">
+                    <ItemsControl ItemsSource="{Binding Items}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,12" CornerRadius="14" Padding="18,14" Background="#0C1732" BorderBrush="#1E3566" BorderThickness="1.2">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,6">
+                                                <TextBlock Text="{Binding Label}" FontSize="15" FontWeight="Bold" Foreground="White" />
+                                                <Border Background="#122B56" BorderBrush="#265094" BorderThickness="1" CornerRadius="8" Padding="8,2" Margin="10,0,0,0">
+                                                    <TextBlock Text="{Binding Brand}" FontSize="11" FontWeight="SemiBold" Foreground="#7DD3FC" />
+                                                </Border>
+                                                <TextBlock Text="{Binding BankName}" FontSize="12" Foreground="#94A3B8" Margin="10,0,0,0" VerticalAlignment="Center" />
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding DisplayedNumber}" FontFamily="Cascadia Code, Consolas" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" FlowDirection="LeftToRight" Margin="0,0,16,0" />
+                                                <TextBlock Text="{DynamicResource Loc.Cards.ExpiryLabel}" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding ExpiryDisplay}" FontFamily="Consolas" FontSize="12.5" Foreground="White" FlowDirection="LeftToRight" VerticalAlignment="Center" Margin="0,0,14,0" />
+                                                <TextBlock Text="CVV: " FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding DisplayedCvv}" FontFamily="Consolas" FontSize="12.5" Foreground="#FBBF24" FlowDirection="LeftToRight" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding CardholderName}" FontSize="11.5" Foreground="#8193B2" Margin="0,4,0,0" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Command="{Binding ToggleRevealCommand}" Height="30" Padding="10,0" Margin="4,0" Cursor="Hand" ToolTip="{DynamicResource Loc.Cards.ToggleTip}">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="#102040" BorderBrush="#254980" BorderThickness="1" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                            <Image Source="/Assets/Icons/reveal.png" Width="13" Height="13" VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button Command="{Binding CopyNumberCommand}" Height="30" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="#102040" BorderBrush="#254980" BorderThickness="1" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                            <TextBlock Text="{DynamicResource Loc.Cards.CopyNum}" FontSize="11.5" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button Command="{Binding CopyCvvCommand}" Height="30" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="#102040" BorderBrush="#254980" BorderThickness="1" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                            <TextBlock Text="{DynamicResource Loc.Cards.CopyCvv}" FontSize="11.5" Foreground="#FBBF24" VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Height="30" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="#102040" BorderBrush="#254980" BorderThickness="1" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                            <TextBlock Text="{DynamicResource Loc.Common.Edit}" FontSize="11.5" Foreground="#93C5FD" VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Height="30" Padding="10,0" Margin="4,0" Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="#25121E" BorderBrush="#5E2338" BorderThickness="1" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                            <TextBlock Text="{DynamicResource Loc.Common.Delete}" FontSize="11.5" Foreground="#FF6B8B" VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Empty State -->
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding HasItems, Converter={StaticResource BoolToInvVis}, FallbackValue=Collapsed}">
+                    <TextBlock Text="{DynamicResource Loc.Cards.EmptyTitle}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White" />
+                    <TextBlock Text="{DynamicResource Loc.Cards.EmptySub}" FontSize="12.5" Foreground="{StaticResource Brush.TextMuted}" HorizontalAlignment="Center" Margin="0,6,0,18" />
+                    <Button Command="{Binding AddCommand}" Height="38" Padding="20,0" Cursor="Hand" HorizontalAlignment="Center">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border CornerRadius="19" Padding="{TemplateBinding Padding}" Background="#1E72FE">
+                                    <TextBlock Text="{DynamicResource Loc.Cards.AddFirstBtn}" FontSize="13" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <views:NavigationSidebarView Grid.Column="1" />
+
+        <!-- Add/Edit Modal -->
+        <Grid Grid.ColumnSpan="2" Background="#C0000000" Visibility="{Binding ShowCardModal, Converter={StaticResource BoolToVis}}" FlowDirection="{DynamicResource Loc.FlowDirection}">
+            <Border Width="460" Background="#0C1732" BorderBrush="#254680" BorderThickness="1.5" CornerRadius="14" Padding="22" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Loc.Cards.ModalTitle}" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,12" />
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="130" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{DynamicResource Loc.Cards.CardLabel}" FontSize="11.5" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding EditLabel, UpdateSourceTrigger=PropertyChanged}" Height="34" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{DynamicResource Loc.Cards.Network}" FontSize="11.5" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding EditBrand, UpdateSourceTrigger=PropertyChanged}" Height="34" FlowDirection="LeftToRight" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="{DynamicResource Loc.Cards.BankName}" FontSize="11.5" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding EditBankName, UpdateSourceTrigger=PropertyChanged}" Height="34" Margin="0,0,0,10" />
+
+                    <TextBlock Text="{DynamicResource Loc.Cards.HolderName}" FontSize="11.5" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding EditCardholderName, UpdateSourceTrigger=PropertyChanged}" Height="34" Margin="0,0,0,10" FlowDirection="LeftToRight" />
+
+                    <TextBlock Text="{DynamicResource Loc.Cards.CardNumber}" FontSize="11.5" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding EditCardNumber, UpdateSourceTrigger=PropertyChanged}" Height="34" Margin="0,0,0,10" FlowDirection="LeftToRight" />
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{DynamicResource Loc.Cards.ExpMonth}" FontSize="11.5" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding EditExpiryMonth, UpdateSourceTrigger=PropertyChanged}" Height="34" FlowDirection="LeftToRight" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{DynamicResource Loc.Cards.ExpYear}" FontSize="11.5" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding EditExpiryYear, UpdateSourceTrigger=PropertyChanged}" Height="34" FlowDirection="LeftToRight" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="CVV:" FontSize="11.5" Foreground="{StaticResource Brush.TextMuted}" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding EditCvv, UpdateSourceTrigger=PropertyChanged}" Height="34" FlowDirection="LeftToRight" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Button Command="{Binding SaveModalCommand}" Content="{DynamicResource Loc.Cards.SaveBtn}" Width="110" Height="34" Margin="0,0,10,0" Background="#1E72FE" Foreground="White" FontWeight="Bold" />
+                        <Button Command="{Binding CancelModalCommand}" Content="{DynamicResource Loc.Common.Cancel}" Width="80" Height="34" Background="#1D2A48" Foreground="#94A3B8" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

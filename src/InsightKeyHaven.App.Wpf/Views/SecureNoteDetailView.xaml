@@ -1,0 +1,147 @@
+<UserControl x:Class="InsightKeyHaven.App.Wpf.Views.SecureNoteDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:InsightKeyHaven.App.Wpf.Views"
+             FlowDirection="{DynamicResource Loc.FlowDirection}">
+    <Grid Background="{StaticResource Brush.AppBackground}" FlowDirection="{DynamicResource Loc.OuterFlowDirection}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="280" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" FlowDirection="{DynamicResource Loc.FlowDirection}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="74" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar -->
+            <Border Grid.Row="0" Background="{StaticResource Brush.TopBar}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="24,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#12254B" BorderBrush="#254680" BorderThickness="1" CornerRadius="10" Width="38" Height="38" Margin="0,0,12,0" VerticalAlignment="Center">
+                            <Image Source="/Assets/Icons/25_list.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Loc.NoteDet.Title}" FontSize="20" FontWeight="Bold" Foreground="White" />
+                            <TextBlock Text="{DynamicResource Loc.NoteDet.Subtitle}" FontSize="11" Foreground="{StaticResource Brush.TextMuted}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Cancel Button -->
+                        <Button Command="{Binding CancelCommand}" Height="36" Padding="18,0" Margin="0,0,10,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="#102040" BorderBrush="{StaticResource Brush.InputBorder}" BorderThickness="1.5" CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                        <TextBlock Text="{DynamicResource Loc.Common.Cancel}" FontSize="12.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- Save Button -->
+                        <Button Command="{Binding SaveCommand}" Height="36" Padding="22,0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#1E72FE" Offset="0" />
+                                                <GradientStop Color="#0B56DC" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <TextBlock Text="{DynamicResource Loc.NoteDet.SaveBtn}" FontSize="13" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Content Area -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,20">
+                <StackPanel>
+                    <!-- Basic Info Card -->
+                    <Border CornerRadius="14" Background="#0C1832" BorderBrush="#1E3156" BorderThickness="1.2" Padding="22,18" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Loc.NoteDet.BasicInfo}" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,14" />
+
+                            <TextBlock Text="{DynamicResource Loc.NoteDet.NoteTitle}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,14" />
+
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="16" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{DynamicResource Loc.NoteDet.SecretType}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                    <TextBox Text="{Binding SecretType, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{DynamicResource Loc.NoteDet.Environment}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                                    <TextBox Text="{Binding Environment, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Text="{DynamicResource Loc.Common.TagsHint}" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding Tags, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Secret Value Card -->
+                    <Border CornerRadius="14" Background="#0C1832" BorderBrush="#1E3156" BorderThickness="1.2" Padding="22,18" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="/Assets/Icons/18_lock.png" Width="18" Height="18" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
+                                    <TextBlock Text="{DynamicResource Loc.NoteDet.SecretValue}" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <Button Content="{DynamicResource Loc.NoteDet.CopySecret}" Command="{Binding CopySecretCommand}" Height="30" Padding="14,0" Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="#102040" BorderBrush="#254A88" BorderThickness="1" CornerRadius="15" Padding="{TemplateBinding Padding}">
+                                                <TextBlock Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+
+                            <TextBox Text="{Binding SecretPlain, UpdateSourceTrigger=PropertyChanged}"
+                                     FlowDirection="LeftToRight" FontFamily="Consolas" FontSize="13"
+                                     TextWrapping="Wrap" AcceptsReturn="True" Height="120" Padding="12,8" Margin="0,0,0,8" />
+                            <TextBlock Text="{DynamicResource Loc.NoteDet.EncNote}" FontSize="11.5" Foreground="#64748B" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Notes Card -->
+                    <Border CornerRadius="14" Background="#0C1832" BorderBrush="#1E3156" BorderThickness="1.2" Padding="22,18">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Loc.NoteDet.ExtraNotes}" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,12" />
+                            <TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" Height="90" Padding="12,8" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Navigation Sidebar -->
+        <views:NavigationSidebarView Grid.Column="1" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,57 @@
+namespace InsightKeyHaven.ImportExport;
+
+public sealed class CanonicalImportRecord
+{
+    public CanonicalRecordType RecordType { get; set; } = CanonicalRecordType.Generic;
+    public string GroupId { get; set; } = string.Empty;
+    public string ParentId { get; set; } = string.Empty;
+    public string Label { get; set; } = string.Empty;
+    public string WebsiteName { get; set; } = string.Empty;
+    public string WebsiteUrl { get; set; } = string.Empty;
+    public string AdditionalUrl { get; set; } = string.Empty;
+    public string LoginLabel { get; set; } = string.Empty;
+    public string Username { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
+    public string AccountId { get; set; } = string.Empty;
+    public string TotpSecret { get; set; } = string.Empty;
+    public string RecoveryCodes { get; set; } = string.Empty;
+    public string AppName { get; set; } = string.Empty;
+    public string Vendor { get; set; } = string.Empty;
+    public string ProductCode { get; set; } = string.Empty;
+    public string Version { get; set; } = string.Empty;
+    public string Edition { get; set; } = string.Empty;
+    public string Category { get; set; } = string.Empty;
+    public string DownloadUrl { get; set; } = string.Empty;
+    public string ExecutablePath { get; set; } = string.Empty;
+    public string InstallPath { get; set; } = string.Empty;
+    public string Serial { get; set; } = string.Empty;
+    public string ActivationCode { get; set; } = string.Empty;
+    public string LicenseType { get; set; } = string.Empty;
+    public string LicenseStatus { get; set; } = string.Empty;
+    public string AssignedDevice { get; set; } = string.Empty;
+    public string AssignedUser { get; set; } = string.Empty;
+    public string CustomerId { get; set; } = string.Empty;
+    public string OrderNumber { get; set; } = string.Empty;
+    public string InvoiceNumber { get; set; } = string.Empty;
+    public string Seats { get; set; } = string.Empty;
+    public string ActivationCount { get; set; } = string.Empty;
+    public string ActivationLimit { get; set; } = string.Empty;
+    public string PurchaseDate { get; set; } = string.Empty;
+    public string ActivationDate { get; set; } = string.Empty;
+    public string ExpiryDate { get; set; } = string.Empty;
+    public string SecretType { get; set; } = string.Empty;
+    public string SecretValue { get; set; } = string.Empty;
+    public string Environment { get; set; } = string.Empty;
+    public string DocumentTitle { get; set; } = string.Empty;
+    public string DocumentPath { get; set; } = string.Empty;
+    public string DocumentType { get; set; } = string.Empty;
+    public string ReferenceNumber { get; set; } = string.Empty;
+    public string Notes { get; set; } = string.Empty;
+    public string Tags { get; set; } = string.Empty;
+    public string Favorite { get; set; } = string.Empty;
+    public string Source { get; set; } = string.Empty;
+    public string SourceFile { get; set; } = string.Empty;
+    public string SourceRecord { get; set; } = string.Empty;
+    public string CustomFieldsJson { get; set; } = string.Empty;
+}

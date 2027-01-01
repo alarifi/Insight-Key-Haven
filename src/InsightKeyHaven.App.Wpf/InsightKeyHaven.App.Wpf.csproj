@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationIcon>Assets\Brand\KeyHaven_AppIcon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>InsightKeyHaven</AssemblyName>
+    <RootNamespace>InsightKeyHaven.App.Wpf</RootNamespace>
+    <Version>0.8.1</Version>
+    <AssemblyVersion>0.8.1.0</AssemblyVersion>
+    <FileVersion>0.8.1.0</FileVersion>
+    <Product>Insight KeyHaven</Product>
+    <Company>Insight Software</Company>
+    <Authors>Insight Software</Authors>
+    <Copyright>Copyright © 2026-2027 Insight Software. All rights reserved.</Copyright>
+    <Description>Offline Zero-Cloud Password, License and Secrets Vault</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\InsightKeyHaven.Core\InsightKeyHaven.Core.csproj" />
+    <ProjectReference Include="..\InsightKeyHaven.Security\InsightKeyHaven.Security.csproj" />
+    <ProjectReference Include="..\InsightKeyHaven.Storage\InsightKeyHaven.Storage.csproj" />
+    <ProjectReference Include="..\InsightKeyHaven.ImportExport\InsightKeyHaven.ImportExport.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Brand\**\*" />
+    <Resource Include="Assets\Icons\**\*" />
+  </ItemGroup>
+</Project>
