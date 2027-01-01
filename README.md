@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://software.insight-ye.com/">Official Website</a> •
   <a href="docs/USER_GUIDE_EN.md">User Guide (EN)</a> •
   <a href="docs/USER_GUIDE_AR.md">دليل المستخدم (AR)</a> •
   <a href="docs/InsightKeyHaven_User_Guide_EN.pdf">PDF Guide</a> •
-  <a href="SECURITY.md">Security</a>
+  <a href="SECURITY.md">Security Policy</a> •
+  <a href="SHA256SUMS.txt">SHA-256 Checksums</a>
 </p>
 
 ---
@@ -25,6 +25,7 @@
 
 - **Default Language:** English (`LTR`), with instant switching to **Arabic (`RTL`)** in Settings.
 - **100% Offline Vault:** Your Master Password and encrypted SQLite database never leave your PC.
+- **Themes:** Includes **Obsidian Dark** and **Daylight Light** themes.
 
 ---
 
@@ -39,14 +40,14 @@
 | **Secure Notes & Documents** | Store API keys, SSH keys, recovery codes, and encrypted files (PDFs, IDs) inside the vault. |
 | **Smart Import & Export** | Auto-detects Chrome, Edge, Bitwarden (CSV/JSON), KeePass CSV, 1Password CSV, Canonical CSV (52 columns), INI/TXT key lists, and ZIP archives; exports to 6 formats (`XLSX`, `Canonical CSV`, `JSON`, `XML`, `HTML`, `TXT`). |
 | **Browser Extension (Edge / Chrome)** | Manifest V3 extension communicating strictly locally over Windows Native Messaging (`com.insight.keyhaven`, Edge Store CRX ID: `njbheeagbmedpeapcppihmmeofgiofae`). |
-| **Encrypted Backups & Emergency Kit** | Portable `.ikhvault` encrypted backups, printable HTML Emergency Kit, and optional DPAPI Fast Local Unlock. |
+| **Encrypted Backups & Emergency Kit** | Portable `.ikhvault` encrypted backups, printable HTML Emergency Kit, DPAPI Fast Local Unlock, and Windows Hello prompt support. |
 
 ---
 
 ## Editions: Trial vs Pro
 
 - **Trial Edition:** Up to **50** websites/desktop app accounts, **10** software serials, **10** secure notes, **2** encrypted documents, and up to **25** records per import. Reading, unlocking, and backing up existing data are always available.
-- **Pro Enterprise Edition:** Unlimited accounts, apps, serials, notes, documents, unlimited Smart Import & 13-sheet XLSX export, and encrypted **Payment Cards** with browser autofill. Activate online via [Insight Software Hub](https://software.insight-ye.com/) or Insight License Studio.
+- **Pro Enterprise Edition:** Unlimited accounts, apps, serials, notes, documents, unlimited Smart Import & 13-sheet XLSX export, and encrypted **Payment Cards** with browser autofill.
 
 ---
 
@@ -70,7 +71,7 @@
 ## Installation & Build
 
 ### Option 1: Windows Installer (Recommended)
-Run `InsightKeyHaven_Setup_v0.8.1.exe` (installs cleanly to `C:\Program Files\Insight Software\Insight KeyHaven`).
+Download `InsightKeyHaven_Setup_v0.8.1.exe` from the **Releases** tab and verify its checksum against `SHA256SUMS.txt`. Installs cleanly to `C:\Program Files\Insight Software\Insight KeyHaven`.
 
 ### Option 2: Build from Source
 Requirements: **Windows 10/11 x64** and **.NET 10 SDK**.
@@ -83,8 +84,7 @@ dotnet test InsightKeyHaven.sln -c Release
 
 ---
 
-## Links
+## Verification & Integrity
 
-- **Website:** https://software.insight-ye.com/
-- **GitHub:** https://github.com/InsightSoftwareHub/Insight-Key-Haven
-- **Edge Add-ons CRX ID:** `njbheeagbmedpeapcppihmmeofgiofae`
+- Official releases include `SHA256SUMS.txt` for verifying downloaded binaries.
+- Built by **Insight Software**.
